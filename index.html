@@ -331,36 +331,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .ptab button[aria-pressed=true]{border-color:var(--fire);background:#5a1a14;box-shadow:0 0 0 3px rgba(255,90,31,.2)}
 @media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style>
-.cmpw .cmsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin:18px 0 16px}
-.cmpw .vs{font:800 18px Unbounded,sans-serif;color:var(--fire);padding-bottom:10px}
-.cmpw select.field{max-width:none;width:100%}
-.cmhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:6px}
-.cmhd>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
-.cmhd img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-.cmhd h3{font-size:16px;margin:10px 0 4px}
-.cmpr{font:800 18px Unbounded,sans-serif;color:var(--ink)}.cmpr small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
-.cmq{font-size:14px;color:var(--mute)}
-.cmrow{border-bottom:1px solid var(--line);padding:10px 0}
-.cmrow>span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px;text-align:center}
-.cmrow>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.cmrow b{font-weight:500;font-size:14px;line-height:1.4;padding:6px 8px;border-radius:10px}
-.cmrow b.win{background:rgba(61,220,132,.1);box-shadow:inset 0 0 0 1px rgba(61,220,132,.4)}
-.cmrow b.win::after{content:" ▲";color:#3ddc84;font-size:11px}
-.cmsum{margin:16px 0;padding:14px 16px;border-radius:16px;background:rgba(255,176,77,.08);border:1px solid rgba(255,176,77,.3);font-size:15px}
-.cmact{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:600px){.cmpw .cmsel{grid-template-columns:minmax(0,1fr)}.cmpw .vs{text-align:center;padding:0}}
-</style>
-<section class="band" id="comparar"><div class="wrap cmpw">
-<span class="tag">Na dúvida entre dois?</span>
-<h2>Compare dois iPhones</h2>
-<p class="lead">Escolha dois modelos e veja lado a lado tela, câmera, bateria e preço. O que for melhor em cada item aparece em verde.</p>
-<div class="cmsel"><div><label class="lbl" for="cmA">Primeiro iPhone</label><select class="field" id="cmA"></select></div><div class="vs">VS</div><div><label class="lbl" for="cmB">Segundo iPhone</label><select class="field" id="cmB"></select></div></div>
-<div class="cmhd" id="cmH"></div>
-<div id="cmR"></div>
-<div class="cmsum" id="cmS"></div>
-<div class="cmact"><a class="btn" id="cmW" href="#" target="_blank" rel="noopener">Cotar os dois no WhatsApp</a></div>
-</div></section>
 <section class="band" id="simular"><div class="wrap">
 <div class="sims">
 <div class="card">
@@ -546,6 +516,36 @@ footer a{color:inherit;text-underline-offset:3px}
 .fwm small{font-size:13.5px;letter-spacing:.52em;margin-top:6px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 </style>
+<style>
+.cmpw .cmsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin:18px 0 16px}
+.cmpw .vs{font:800 18px Unbounded,sans-serif;color:var(--fire);padding-bottom:10px}
+.cmpw select.field{max-width:none;width:100%}
+.cmhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:6px}
+.cmhd>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.cmhd img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0b0306;border-radius:12px;display:block}
+.cmhd h3{font-size:16px;margin:10px 0 4px}
+.cmpr{font:800 18px Unbounded,sans-serif;color:var(--ink)}.cmpr small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+.cmq{font-size:14px;color:var(--mute)}
+.cmrow{border-bottom:1px solid var(--line);padding:10px 0}
+.cmrow>span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px;text-align:center}
+.cmrow>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cmrow b{font-weight:500;font-size:14px;line-height:1.4;padding:6px 8px;border-radius:10px}
+.cmrow b.win{background:rgba(61,220,132,.1);box-shadow:inset 0 0 0 1px rgba(61,220,132,.4)}
+.cmrow b.win::after{content:" ▲";color:#3ddc84;font-size:11px}
+.cmsum{margin:16px 0;padding:14px 16px;border-radius:16px;background:rgba(255,176,77,.08);border:1px solid rgba(255,176,77,.3);font-size:15px}
+.cmact{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.cmpw .cmsel{grid-template-columns:minmax(0,1fr)}.cmpw .vs{text-align:center;padding:0}}
+</style>
+<section class="band" id="comparar"><div class="wrap cmpw">
+<span class="tag">Na dúvida entre dois?</span>
+<h2>Compare dois iPhones</h2>
+<p class="lead">Escolha dois modelos e veja lado a lado tela, câmera, bateria e preço. O que for melhor em cada item aparece em verde.</p>
+<div class="cmsel"><div><label class="lbl" for="cmA">Primeiro iPhone</label><select class="field" id="cmA"></select></div><div class="vs">VS</div><div><label class="lbl" for="cmB">Segundo iPhone</label><select class="field" id="cmB"></select></div></div>
+<div class="cmhd" id="cmH"></div>
+<div id="cmR"></div>
+<div class="cmsum" id="cmS"></div>
+<div class="cmact"><a class="btn" id="cmW" href="#" target="_blank" rel="noopener">Cotar os dois no WhatsApp</a></div>
+</div></section>
 <footer class="band"><div class="wrap">
 <a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="40" height="39"><span class="wm">DRAGO<br>IMPORT</span></a>
 <div>iPhones lacrados, seminovos e acessórios<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Drago%20Import%20Rua%20Jo%C3%A3o%20Pires%2074%20Serra%20Negra%20SP" target="_blank" rel="noopener">Rua João Pires, 74 · Centro · Serra Negra - SP</a><br>WhatsApp: (19) 92002-6909 · <a href="https://www.instagram.com/drago.import/" target="_blank" rel="noopener">@drago.import</a><br>Seg a sex 9h às 18h · Sáb 9h às 16h<br>Enviamos para todo o Brasil · Frete grátis no estado de SP<br>CNPJ 63.056.240/0001-28</div>
@@ -883,7 +883,7 @@ const RW=[['Lançamento',['Lançamento'],v=>parseInt(v)||0,1],['Tela',['Tela','T
 const low=m=>{const p=ST.filter(x=>x[0]===m).map(x=>x[4]);return p.length?Math.min(...p):0};
 const opts=ORD.map(m=>`<option>${m}</option>`).join('');$('cmA').innerHTML=opts;$('cmB').innerHTML=opts;
 $('cmA').value=ST.some(x=>x[0]==='iPhone 16 Pro')?'iPhone 16 Pro':'iPhone 17 Pro Max';$('cmB').value=ST.some(x=>x[0]==='iPhone 15 Pro Max')?'iPhone 15 Pro Max':'iPhone 16';
-const card=m=>{const p=low(m),im=cimg(m);return `<div>${im?`<img src="${im}" alt="${m}" loading="lazy">`:''}<h3>${m}</h3>${p?`<div class="cmpr">${brl(p)}<small>a partir de, à pronta entrega no Pix</small></div>`:`<div class="cmq">Preço sob consulta<br><small>cotado no dia, no WhatsApp</small></div>`}<button type="button" class="pc spb" data-spec="${m}" style="margin-top:8px">Ficha completa</button></div>`};
+const card=m=>{const p=low(m),im=(cimg(m)||'').replace('img/cat/','img/cmp/');return `<div>${im?`<img src="${im}" alt="${m}" loading="lazy">`:''}<h3>${m}</h3>${p?`<div class="cmpr">${brl(p)}<small>a partir de, à pronta entrega no Pix</small></div>`:`<div class="cmq">Preço sob consulta<br><small>cotado no dia, no WhatsApp</small></div>`}<button type="button" class="pc spb" data-spec="${m}" style="margin-top:8px">Ficha completa</button></div>`};
 const draw=()=>{const A=$('cmA').value,B=$('cmB').value;$('cmH').innerHTML=card(A)+card(B);
 $('cmR').innerHTML=RW.map(([l,ks,f,d])=>{const a=g(A,ks),b=g(B,ks);let wa='',wb='';if(f&&d&&A!==B){const x=f(a),y=f(b);if(x&&y&&x!==y){if((x-y)*d>0)wa=' class="win"';else wb=' class="win"'}}return `<div class="cmrow"><span>${l}</span><div><b${wa}>${a}</b><b${wb}>${b}</b></div></div>`}).join('');
 const pa=low(A),pb=low(B);let t;
