@@ -887,7 +887,6 @@ const RW=[['Lançamento',m=>g(m,['Lançamento']),v=>parseInt(v)||0,1],
 ['Chip',m=>g(m,['Chip'])],
 ['Câmeras',m=>{const c=(g(m,['Câmeras traseiras']).match(/\d+ ?MP/g)||[]).map(x=>parseInt(x));return (c.length?c.join(' + ')+' MP':'—')+' · zoom '+zx(m)+'x'},(v,m)=>zx(m),1],
 ['Bateria',m=>{const r=g(m,['Bateria']).match(/(\d+)\s*h/);return r?'até '+r[1]+' h de vídeo':'—'},v=>parseInt((v.match(/(\d+)/)||[0,0])[1]),1],
-['Memória',m=>{const a=g(m,['Armazenamento']).split(',').map(x=>x.trim());return a.length>1?a[0]+' a '+a[a.length-1]:a[0]}],
 ['Peso',m=>g(m,['Peso']),v=>parseInt(v)||0,-1]];
 const low=m=>{const p=ST.filter(x=>x[0]===m).map(x=>x[4]);return p.length?Math.min(...p):0};
 const opts=ORD.map(m=>`<option>${m}</option>`).join('');$('cmA').innerHTML=opts;$('cmB').innerHTML=opts;
