@@ -44,7 +44,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 </style>
 <nav><div class="wrap">
 <a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="40" height="39"><span class="wm">DRAGO<br>IMPORT</span></a>
-<div class="links"><a href="#iphones">iPhones</a><a href="#acessorios">Acessórios</a><a href="#simular">Simular</a><a href="#porque">A loja</a><a href="#local">Contato</a></div>
+<div class="links"><a href="#iphones">iPhones</a><a href="#acessorios">Acessórios</a><a href="#manutencao">Manutenção</a><a href="#simular">Simular</a><a href="#porque">A loja</a><a href="#local">Contato</a></div>
 <button class="cartbtn" id="openCart" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7zm3 0V6a3 3 0 0 1 6 0v1"/></svg><b id="cartCount">0</b></button>
 </div></nav>
 
@@ -517,6 +517,30 @@ footer a{color:inherit;text-underline-offset:3px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 </style>
 <style>
+.mnw{max-width:860px}
+.mnb{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.mnb span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mnb span::before{content:"✓ ";color:#3ddc84;font-weight:800}
+.mnw select.field{max-width:420px;width:100%}
+.mng{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.mns{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.mns .ic{font-size:20px}.mns h3{font-size:15px;margin:2px 0 0}.mns small{color:var(--mute);font-size:12px;line-height:1.35}
+.mns .pv{font:800 20px Unbounded,sans-serif;color:var(--ink);margin-top:6px}.mns .pq{font-size:12px;color:var(--mute)}
+.mns .btn{margin-top:8px;min-height:40px;font-size:14px;padding:0 14px}
+.mns.na{opacity:.75}.mns.na .pv{font-size:15px;color:var(--mute)}
+.mnf{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.mng{grid-template-columns:1fr 1fr;gap:8px}.mns{padding:10px;border-radius:14px}.mns small{display:none}.mns .ic{font-size:17px}.mns h3{font-size:14px}.mns .pv{font-size:17px;margin-top:2px}.mns.na .pv{font-size:13px}.mns .btn{min-height:36px;font-size:13px}.mnb{gap:6px}.mnb span{font-size:12px;padding:5px 9px}}
+</style>
+<section class="band" id="manutencao"><div class="wrap mnw">
+<span class="tag">Assistência técnica</span>
+<h2>Manutenção de iPhone</h2>
+<p class="lead" style="font-size:16px;margin:8px 0 0">Escolha o modelo e veja o valor de cada serviço. Atendimento com hora marcada.</p>
+<div class="mnb"><span>90 dias de garantia</span><span>Peças de alta qualidade</span><span>Agende pelo WhatsApp</span></div>
+<label class="lbl" for="mnM">Modelo do seu iPhone</label>
+<select class="field" id="mnM"></select>
+<div class="mng" id="mnG"></div>
+<p class="mnf">Valores à vista. Parcelamos no cartão. Outro problema? <a id="mnO" href="#" target="_blank" rel="noopener" style="color:#ffb04d">Fale com a gente no WhatsApp</a> e fazemos um orçamento.</p>
+</div></section>
+<style>
 .cmpw .cmsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin:14px 0 12px;max-width:640px}
 .cmpw .vs{font:800 18px Unbounded,sans-serif;color:var(--fire);padding-bottom:10px}
 .cmpw select.field{max-width:none;width:100%}
@@ -903,6 +927,50 @@ else if(pa&&pb){const c=pa<pb?A:B,d=Math.abs(pa-pb);t=`O <b>${c}</b> sai <b>${br
 else t='Modelo por encomenda: o preço é cotado no dia, pelo WhatsApp.';
 $('cmS').innerHTML=t;$('cmW').href=wa(`Olá, Drago Import! Estou em dúvida entre o ${A} e o ${B}. Pode me passar os valores dos dois?`)};
 $('cmA').onchange=draw;$('cmB').onchange=draw;draw()}
+
+// Manutenção
+{const MN=[['iPhone 6', null, null, 250, null, 230],
+['iPhone 6s', null, null, 250, null, 230],
+['iPhone 7', null, 300, 270, null, 230],
+['iPhone 7 Plus', null, 300, 270, null, 230],
+['iPhone 8', null, 300, 270, null, 230],
+['iPhone 8 Plus', null, 300, 270, null, 230],
+['iPhone X', 370, 430, 330, 330, 320],
+['iPhone XR', null, 310, 310, 320, 300],
+['iPhone XS', 370, 430, 330, 330, 320],
+['iPhone XS Max', 420, 500, 370, 340, 350],
+['iPhone 11', null, 310, 310, 320, 300],
+['iPhone 11 Pro', 475, 530, 380, 320, 330],
+['iPhone 11 Pro Max', 485, 580, 380, 320, 330],
+['iPhone 12 / 12 Pro', 490, 580, 400, 320, 320],
+['iPhone 12 mini', 580, 875, 450, 400, 400],
+['iPhone 12 Pro Max', 570, 680, 420, 400, 420],
+['iPhone 13', 580, 700, 500, 380, 380],
+['iPhone 13 mini', 580, 875, 550, 400, 400],
+['iPhone 13 Pro', 620, 800, 500, 400, 400],
+['iPhone 13 Pro Max', 630, 780, 510, 400, 410],
+['iPhone 14 / 16e', 660, 800, 510, 380, 380],
+['iPhone 14 Plus', 680, 920, 510, 380, 400],
+['iPhone 14 Pro', 750, 1500, 530, 500, 400],
+['iPhone 14 Pro Max', 820, 1950, 530, 500, 450],
+['iPhone 15', 750, 1200, 590, 470, 530],
+['iPhone 15 Plus', 850, 1280, 590, 470, 530],
+['iPhone 15 Pro', 880, 1600, 600, 500, 550],
+['iPhone 15 Pro Max', 900, 2100, 600, 500, 550],
+['iPhone 16', 980, 1800, 600, 510, null],
+['iPhone 16 Plus', 1020, 2150, 600, 510, null],
+['iPhone 16 Pro', 1000, 2650, 650, 510, null],
+['iPhone 16 Pro Max', 1020, 2750, 650, 510, null],
+['iPhone 17', 1100, 2250, null, null, null],
+['iPhone 17 Pro', 1140, 2750, null, null, null],
+['iPhone 17 Pro Max', 1250, 2950, null, null, null]];
+const SV=[['Tela OLED','📱','Troca da tela com display OLED.',1],['Tela Premium','✨','Troca da tela com display Premium, qualidade superior.',2],['Bateria','🔋','Troca da bateria, com a saúde de volta a 100%.',3],['Tampa traseira','🛡️','Troca do vidro traseiro trincado ou quebrado.',4],['Conector de carga','🔌','Troca da entrada de carregamento.',5]];
+$('mnM').innerHTML=MN.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
+const di=MN.findIndex(r=>r[0]==='iPhone 13');$('mnM').value=di<0?0:di;
+const mdraw=()=>{const r=MN[+$('mnM').value],m=r[0];
+$('mnG').innerHTML=SV.map(([n,ic,d,k])=>{const v=r[k];return v?`<div class="mns"><span class="ic" aria-hidden="true">${ic}</span><h3>${n}</h3><small>${d}</small><div class="pv">${brl(v)}</div><span class="pq">ou 12x de ${brl2(pz(v,12))}</span><a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Quero agendar a manutenção: ${n} do ${m}, por ${brl(v)}.`)}">Agendar</a></div>`:`<div class="mns na"><span class="ic" aria-hidden="true">${ic}</span><h3>${n}</h3><small>${d}</small><div class="pv">Sob consulta</div><a class="btn ghost" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Queria um orçamento de ${n} para o ${m}.`)}">Consultar</a></div>`}).join('');
+$('mnO').href=wa(`Olá, Drago Import! Meu ${m} está com um problema e queria um orçamento de manutenção.`)};
+$('mnM').onchange=mdraw;mdraw()}
 
 }
 </script>
