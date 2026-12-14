@@ -205,6 +205,16 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .promo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.promo span{font:800 13px Inter,sans-serif;color:#fff;background:linear-gradient(90deg,#ff2d1f,#ff7a1f,#ffc23d,#ff7a1f,#ff2d1f);background-size:300% 100%;padding:5px 10px;border-radius:999px;animation:fireG 2.2s linear infinite;box-shadow:0 0 14px rgba(255,90,31,.6)}.promo s{color:var(--mute);font-size:14px}.promo span{white-space:nowrap}@media(max-width:600px){.promo span{font-size:11px;padding:4px 8px}}
 .sc.hot{position:relative;border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff2d1f,#ffc23d,#ff5a1f,#ff2d1f) border-box!important;border:2px solid transparent!important;box-shadow:0 0 26px -4px rgba(255,90,31,.55);animation:hotP 2.4s ease-in-out infinite}
 .sc.hot .pr{font-size:1.25em;color:#ffc23d;text-shadow:0 0 18px rgba(255,120,40,.6)}
+.sc.opp{position:relative;border:2px solid transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,#00e0ff,#3ddc84,#ffe14d,#3ddc84,#00e0ff) border-box!important;background-size:100% 100%,300% 100%!important;animation:oppB 3s linear infinite,oppG 2.4s ease-in-out infinite}
+.sc.opp .pr{font-size:1.25em;color:#7dffb0;text-shadow:0 0 18px rgba(61,220,132,.55)}
+.opb{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:900 12px Inter,sans-serif;letter-spacing:.05em;color:#062314;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#3ddc84,#ffe14d,#00e0ff,#3ddc84);background-size:300% 100%;box-shadow:0 0 18px rgba(61,220,132,.75);animation:fireG 1.8s linear infinite,opZ 1.1s ease-in-out infinite}
+.opx{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.45)}
+.opx b{display:block;font-size:14px;color:#7dffb0;line-height:1.25}.opx small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+@keyframes oppB{to{background-position:0 0,300% 0}}
+@keyframes oppG{0%,100%{box-shadow:0 0 20px -6px rgba(61,220,132,.5)}50%{box-shadow:0 0 34px -2px rgba(0,224,255,.75)}}
+@keyframes opZ{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.sc.opp,.opb{animation:none}}
+@media(max-width:600px){.opb{font-size:9px;letter-spacing:.01em;padding:5px 8px}.opx b{font-size:13px}}
 .fire{position:absolute;bottom:10px;left:50%;margin-left:-52px;white-space:nowrap;z-index:3;font:900 13px Inter,sans-serif;letter-spacing:.06em;color:#fff;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#ff2d1f,#ff7a1f,#ffc23d,#ff7a1f,#ff2d1f);background-size:300% 100%;box-shadow:0 0 18px rgba(255,80,20,.8);animation:fireG 1.8s linear infinite,fireF 1.2s ease-in-out infinite}
 @keyframes fireG{to{background-position:300% 0}}
 @keyframes fireF{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
@@ -705,10 +715,10 @@ const ST=[
 ['iPhone 16 Pro','Branco','128 GB',89,4590],
 ['iPhone 15 Pro Max','Branco','256 GB',79,4390],
 ['iPhone 15 Pro','Titânio natural','128 GB',87,3690],
-['iPhone 13','Meia-noite','256 GB',71,2190],
 ['iPhone 13','Preto','128 GB',74,2090],
 ['iPhone 13','Meia-noite','128 GB',81,2090],
 ['iPhone 13','Estelar','128 GB',77,2090],
+['iPhone 13','Meia-noite','256 GB',71,1990],
 ['iPhone 13','Azul','256 GB',74,1990],
 ['iPhone 13','Rosa','128 GB',100,1890],
 ['iPhone 12','Branco','64 GB',77,1390]];
@@ -716,6 +726,10 @@ $('slist').innerHTML='';
 // Promoções: 'Modelo|Cor|GB':preço. Só vale se for menor que o preço do sistema.
 const PROMO={'iPhone 17 Pro Max|Laranja|512 GB':7190};
 ST.forEach(x=>{const v=PROMO[x[0]+'|'+x[1]+'|'+x[2]];if(v&&v<x[4]){x[5]=x[4];x[4]=v}});
+// Super oportunidade: mais memória por menos que um de memória menor do mesmo modelo (automático)
+const SZ=g=>parseInt(g)*(/TB/.test(g)?1024:1);
+ST.forEach(x=>{const r=ST.filter(y=>y[0]===x[0]&&SZ(y[2])<SZ(x[2])&&y[4]>x[4]);if(r.length){const t=r.reduce((a,b)=>b[4]>a[4]?b:a);x[6]=t[4];x[7]=t[2]}});
+ST.sort((a,b)=>(b[5]?2:b[6]?1:0)-(a[5]?2:a[6]?1:0));
 const DOT={'Titânio natural':'#b9ae9f',Natural:'#b9ae9f','Titânio branco':'#e8e6e1','Titânio preto':'#3a3a3c','Titânio azul':'#3f4a5c','Titânio deserto':'#c8a98a',Laranja:'#ff7a1f',Branco:'#f2f2f2',Azul:'#3a6ff0','Meia-noite':'#1c2333',Preto:'#111',Rosa:'#f6b5c8',Estelar:'#f1e6d0',Verde:'#7fb59a',Vermelho:'#d22',Roxo:'#a58ad6',Amarelo:'#f7dc6f',Dourado:'#d4af37',Prateado:'#c9c9cc'};
 const gar=m=>{const n=parseInt((m.match(/\d+/)||['0'])[0]);return n>=13?'1 ano de garantia':'3 meses de garantia'};
 let sf='Todos',sall=false;
@@ -723,7 +737,7 @@ const mods=['Todos',...new Set(ST.map(x=>x[0]))];
 const renderStock=()=>{
 $('sFil').innerHTML=mods.length>2?mods.map(m=>`<button type="button" class="opt" aria-pressed="${m===sf}">${m}</button>`).join(''):'';
 const L=ST.filter(x=>sf==='Todos'||x[0]===sf);const V=(sall||sf!=='Todos')?L:L.slice(0,8);
-$('slist').innerHTML=V.map(([m,c,g,bt,p,o])=>`<div class="sc${o?' hot':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':''}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci"><img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top"><span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · ${g}</div><h3>${m}</h3><div class="meta">${bt?'Bateria '+bt+'%':'Bateria: consultar'} · ${gar(m)}</div>${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} seminovo por ${brl(p)}${o?' (oferta)':''} e quero comprar.`)}">Quero este</a></div>`).join('');
+$('slist').innerHTML=V.map(([m,c,g,bt,p,o,rp,rg])=>`<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':''}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci"><img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top"><span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · ${g}</div><h3>${m}</h3><div class="meta">${bt?'Bateria '+bt+'%':'Bateria: consultar'} · ${gar(m)}</div>${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} seminovo por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':''} e quero comprar.`)}">Quero este</a></div>`).join('');
 $('sMore').hidden=!(L.length>8&&!sall&&sf==='Todos');
 };
 $('sFil').onclick=e=>{const b=e.target.closest('button');if(!b)return;sf=b.textContent;renderStock()};
