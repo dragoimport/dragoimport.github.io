@@ -215,6 +215,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 @keyframes opZ{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.sc.opp,.opb{animation:none}}
 @media(max-width:600px){.opb{font-size:9px;letter-spacing:.01em;padding:5px 8px}.opx b{font-size:13px}}
+.lacb{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:900 12px Inter,sans-serif;letter-spacing:.1em;color:#2a1600;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,#b8862b,#f5d78e,#fff3c4,#f5d78e,#b8862b);background-size:300% 100%;box-shadow:0 0 16px rgba(245,215,142,.6);animation:fireG 3s linear infinite}
+@media(max-width:600px){.lacb{font-size:10px;padding:5px 10px}}
 .fire{position:absolute;bottom:10px;left:50%;margin-left:-52px;white-space:nowrap;z-index:3;font:900 13px Inter,sans-serif;letter-spacing:.06em;color:#fff;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#ff2d1f,#ff7a1f,#ffc23d,#ff7a1f,#ff2d1f);background-size:300% 100%;box-shadow:0 0 18px rgba(255,80,20,.8);animation:fireG 1.8s linear infinite,fireF 1.2s ease-in-out infinite}
 @keyframes fireG{to{background-position:300% 0}}
 @keyframes fireF{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
@@ -264,7 +266,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 @media(max-width:520px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sc{padding:12px}.sc h3{font-size:15px}.sc .pr{font-size:19px}}
 </style>
 <section class="band" id="iphones"><div class="wrap">
-<div class="head"><div><h2>iPhones à pronta entrega</h2><p class="lead">Seminovos revisados, prontos pra levar hoje, com capinha, película e carregador de brinde. Estoque de 14/12/2026.</p></div></div>
+<div class="head"><div><h2>iPhones à pronta entrega</h2><p class="lead">Seminovos revisados, prontos pra levar hoje, com capinha, película e carregador de brinde. Estoque de 15/12/2026.</p></div></div>
 <div class="fbar" id="sFil"></div>
 <div class="sgrid" id="slist"></div>
 <div style="text-align:center;margin-top:20px"><button type="button" class="btn ghost" id="sMore" hidden>Ver todos os aparelhos</button></div>
@@ -608,7 +610,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 <footer class="band"><div class="wrap">
 <a class="logo" href="#inicio"><img src="img/logo.webp" alt="" width="40" height="39"><span class="wm">DRAGO<br>IMPORT</span></a>
 <div>iPhones lacrados, seminovos e acessórios<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Drago%20Import%20Rua%20Jo%C3%A3o%20Pires%2074%20Serra%20Negra%20SP" target="_blank" rel="noopener">Rua João Pires, 74 · Centro · Serra Negra - SP</a><br>WhatsApp: (19) 92002-6909 · <a href="https://www.instagram.com/drago.import/" target="_blank" rel="noopener">@drago.import</a><br>Seg a sex 9h às 18h · Sáb 9h às 16h<br>Enviamos para todo o Brasil · Frete grátis no estado de SP<br>CNPJ 63.056.240/0001-28</div>
-<div style="font-size:13px">1 ano de garantia · Procedência garantida · Até 21x no cartão<br>Preços de acessórios e estoque conferidos em 14/12/2026<br><a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de venda</a></div>
+<div style="font-size:13px">1 ano de garantia · Procedência garantida · Até 21x no cartão<br>Preços de acessórios e estoque conferidos em 15/12/2026<br><a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de venda</a></div>
 </div></footer>
 
 <style>
@@ -659,7 +661,7 @@ const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const CATS=['iphone-12','iphone-12-mini','iphone-12-pro','iphone-12-pro-max','iphone-13','iphone-13-mini','iphone-13-pro','iphone-13-pro-max','iphone-14','iphone-14-plus','iphone-14-pro','iphone-14-pro-max','iphone-15','iphone-15-plus','iphone-15-pro','iphone-15-pro-max','iphone-16','iphone-16-plus','iphone-16-pro','iphone-16-pro-max','iphone-17','iphone-17-pro','iphone-17-pro-max','iphone-18-pro','iphone-18-pro-max','iphone-16e','iphone-air','iphone-duo'];
 const COR=['iphone-17-pro-max--preto','iphone-17-pro-max--prateado','iphone-17-pro-max--branco','iphone-17-pro-max--azul','iphone-17-pro-max--azul-intenso','iphone-17-pro-max--laranja','iphone-17-pro-max--laranja-cosmico','iphone-13--meia-noite','iphone-13--preto','iphone-13--estelar','iphone-13--branco','iphone-13--vermelho','iphone-13--rosa','iphone-13--azul','iphone-13--verde','iphone-14--meia-noite','iphone-14--preto','iphone-14--estelar','iphone-14--branco','iphone-14--vermelho','iphone-14--azul','iphone-14--roxo','iphone-14--amarelo','iphone-15-pro-max--preto','iphone-15-pro-max--titanio-preto','iphone-15-pro-max--branco','iphone-15-pro-max--titanio-branco','iphone-15-pro-max--azul','iphone-15-pro-max--titanio-azul','iphone-15-pro-max--titanio-natural','iphone-15-pro-max--natural','iphone-16-pro--preto','iphone-16-pro--titanio-preto','iphone-16-pro--titanio-natural','iphone-16-pro--natural','iphone-16-pro--branco','iphone-16-pro--titanio-branco','iphone-16-pro--titanio-deserto','iphone-16-pro--deserto'];
 const slg=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const ONE={'iphone-14-pro-max--preto':0,'iphone-15-pro--preto':0,'iphone-15-pro--titanio-preto':'iphone-15-pro--preto','iphone-12--branco':0,'iphone-13--branco':0,'iphone-13--estelar':'iphone-13--branco','iphone-15-pro--natural':0,'iphone-15-pro--titanio-natural':'iphone-15-pro--natural','iphone-17-pro-max--laranja':0,'iphone-17-pro-max--laranja-cosmico':'iphone-17-pro-max--laranja','iphone-15-pro-max--branco':0,'iphone-15-pro-max--titanio-branco':'iphone-15-pro-max--branco','iphone-16-pro--branco':'iphone-15-pro-max--branco','iphone-16-pro--titanio-branco':'iphone-15-pro-max--branco','iphone-14--azul':0,'iphone-13--azul':0,'iphone-13--rosa':0,'iphone-13--meia-noite':0,'iphone-13--preto':'iphone-13--meia-noite'},
+const ONE={'iphone-18-pro-max--prateado':0,'iphone-18-pro--preto':0,'iphone-14-pro--preto':0,'iphone-16-pro-max--titanio-deserto':0,'iphone-16-pro-max--deserto':'iphone-16-pro-max--titanio-deserto','iphone-14-pro-max--preto':0,'iphone-15-pro--preto':0,'iphone-15-pro--titanio-preto':'iphone-15-pro--preto','iphone-12--branco':0,'iphone-13--branco':0,'iphone-13--estelar':'iphone-13--branco','iphone-15-pro--natural':0,'iphone-15-pro--titanio-natural':'iphone-15-pro--natural','iphone-17-pro-max--laranja':0,'iphone-17-pro-max--laranja-cosmico':'iphone-17-pro-max--laranja','iphone-15-pro-max--branco':0,'iphone-15-pro-max--titanio-branco':'iphone-15-pro-max--branco','iphone-16-pro--branco':'iphone-15-pro-max--branco','iphone-16-pro--titanio-branco':'iphone-15-pro-max--branco','iphone-14--azul':0,'iphone-13--azul':0,'iphone-13--rosa':0,'iphone-13--meia-noite':0,'iphone-13--preto':'iphone-13--meia-noite'},
 colimg=(m,c)=>{const k=slg(m)+'--'+slg(c);return k in ONE?'img/one/'+(ONE[k]||k)+'.webp':COR.includes(k)?'img/cor/'+k+'.jpg':''};
 const cimg=m=>{const k=m.toLowerCase().replace(/\s+/g,'-');return CATS.includes(k)?'img/cat/'+k+'.jpg':''};
 const TV=[
@@ -711,12 +713,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spec]');if
 
 
 const ST=[
+['iPhone 18 Pro Max','Prateado','256 GB',null,9240,'Lacrado'],
+['iPhone 18 Pro','Preto','256 GB',null,8900,'Lacrado'],
 ['iPhone 17 Pro Max','Laranja','512 GB',92,7500],
-['iPhone 16 Pro','Branco','128 GB',89,4590],
-['iPhone 15 Pro Max','Branco','256 GB',79,4390],
+['iPhone 16 Pro Max','Titânio deserto','256 GB',89,4690],
 ['iPhone 15 Pro','Preto','512 GB',83,4090],
 ['iPhone 15 Pro','Titânio natural','128 GB',87,3690],
 ['iPhone 14 Pro Max','Preto','128 GB',84,2990],
+['iPhone 14 Pro','Preto','128 GB',88,2990],
 ['iPhone 13','Preto','128 GB',74,2090],
 ['iPhone 13','Meia-noite','128 GB',81,2090],
 ['iPhone 13','Estelar','128 GB',77,2090],
@@ -725,12 +729,14 @@ const ST=[
 ['iPhone 13','Rosa','128 GB',100,1890],
 ['iPhone 12','Branco','64 GB',77,1390]];
 $('slist').innerHTML='';
+// Lacrados: 6º campo 'Lacrado' no ST
+ST.forEach(x=>{x.L=x[5]==='Lacrado';x.length=5});
 // Promoções: 'Modelo|Cor|GB':preço. Só vale se for menor que o preço do sistema.
 const PROMO={'iPhone 17 Pro Max|Laranja|512 GB':7190};
 ST.forEach(x=>{const v=PROMO[x[0]+'|'+x[1]+'|'+x[2]];if(v&&v<x[4]){x[5]=x[4];x[4]=v}});
 // Super oportunidade: mais memória por menos que um de memória menor do mesmo modelo (automático)
 const SZ=g=>parseInt(g)*(/TB/.test(g)?1024:1);
-ST.forEach(x=>{const r=ST.filter(y=>y[0]===x[0]&&SZ(y[2])<SZ(x[2])&&y[4]>x[4]);if(r.length){const t=r.reduce((a,b)=>b[4]>a[4]?b:a);x[6]=t[4];x[7]=t[2]}});
+ST.forEach(x=>{const r=ST.filter(y=>y[0]===x[0]&&y.L===x.L&&SZ(y[2])<SZ(x[2])&&y[4]>x[4]);if(r.length){const t=r.reduce((a,b)=>b[4]>a[4]?b:a);x[6]=t[4];x[7]=t[2]}});
 ST.sort((a,b)=>(b[5]?2:b[6]?1:0)-(a[5]?2:a[6]?1:0));
 const DOT={'Titânio natural':'#b9ae9f',Natural:'#b9ae9f','Titânio branco':'#e8e6e1','Titânio preto':'#3a3a3c','Titânio azul':'#3f4a5c','Titânio deserto':'#c8a98a',Laranja:'#ff7a1f',Branco:'#f2f2f2',Azul:'#3a6ff0','Meia-noite':'#1c2333',Preto:'#111',Rosa:'#f6b5c8',Estelar:'#f1e6d0',Verde:'#7fb59a',Vermelho:'#d22',Roxo:'#a58ad6',Amarelo:'#f7dc6f',Dourado:'#d4af37',Prateado:'#c9c9cc'};
 const gar=m=>{const n=parseInt((m.match(/\d+/)||['0'])[0]);return n>=13?'1 ano de garantia':'3 meses de garantia'};
@@ -739,7 +745,7 @@ const mods=['Todos',...new Set(ST.map(x=>x[0]))];
 const renderStock=()=>{
 $('sFil').innerHTML=mods.length>2?mods.map(m=>`<button type="button" class="opt" aria-pressed="${m===sf}">${m}</button>`).join(''):'';
 const L=ST.filter(x=>sf==='Todos'||x[0]===sf);const V=(sall||sf!=='Todos')?L:L.slice(0,8);
-$('slist').innerHTML=V.map(([m,c,g,bt,p,o,rp,rg])=>`<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':''}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci"><img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top"><span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · ${g}</div><h3>${m}</h3><div class="meta">${bt?'Bateria '+bt+'%':'Bateria: consultar'} · ${gar(m)}</div>${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} seminovo por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':''} e quero comprar.`)}">Quero este</a></div>`).join('');
+$('slist').innerHTML=V.map(x=>{const [m,c,g,bt,p,o,rp,rg]=x,L=x.L;return `<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':L?'<span class="lacb">✦ LACRADO ✦</span>':''}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci"><img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top"><span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · ${g}</div><h3>${m}</h3><div class="meta">${L?'Novo, lacrado na caixa · 1 ano de garantia':(bt?'Bateria '+bt+'%':'Bateria: consultar')+' · '+gar(m)}</div>${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${L?'lacrado':'seminovo'} por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':''} e quero comprar.`)}">Quero este</a></div>`}).join('');
 $('sMore').hidden=!(L.length>8&&!sall&&sf==='Todos');
 };
 $('sFil').onclick=e=>{const b=e.target.closest('button');if(!b)return;sf=b.textContent;renderStock()};
