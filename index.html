@@ -292,7 +292,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 <div>
 <span class="tag">Lacrados e seminovos por encomenda</span>
 <h2>Monte sua encomenda</h2>
-<p class="lead">Não achou na pronta entrega? Escolha lacrado ou seminovo, o modelo, o armazenamento e a cor. A gente manda o preço do dia no WhatsApp e garante o seu com um sinal.</p>
+<p class="lead">Não achou na pronta entrega? Escolha lacrado ou seminovo, o modelo, o armazenamento e a cor. Veja o preço de hoje de cada modelo e garanta o seu com um sinal pelo WhatsApp.</p>
 <div class="steps2"><span>1 Ano de Garantia</span><span>Lacrado ou seminovo</span><span>Aceitamos seu usado na troca</span></div>
 <div class="encimg fr" id="mImgW" style="margin-top:20px"><img id="mImg" alt="" width="900" height="600"></div>
 </div>
@@ -312,12 +312,15 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 <div id="eNote" class="tvnote" hidden>Peça trocada ou defeito: o valor depende da avaliação na loja.</div>
 </div>
 <button type="button" class="btn ghost full" id="mSpecB">Ver ficha técnica</button>
+<div class="eprc" id="mPr" hidden></div>
 <div class="summary" id="mSum"></div>
 <a class="btn full" id="mSend" href="#" target="_blank" rel="noopener">Pedir preço no WhatsApp</a>
 </article>
 </div></section>
 
 <style>
+.eprc{margin:14px 0 10px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,138,43,.16),rgba(255,90,31,.06));border:1px solid rgba(255,138,43,.45);display:grid;gap:4px}
+.eprc .epl{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.08em}.eprc .epv{font:800 clamp(28px,4vw,36px) Unbounded,Inter,sans-serif;color:var(--gold)}.eprc .epx{font-size:14px}.eprc .epd{margin-top:6px;font-size:14px;color:#7dffb0}.eprc small{color:var(--mute);font-size:12px;margin-top:4px}
 .sims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 @media(max-width:860px){.sims{grid-template-columns:minmax(0,1fr)}}
 .sh{font-size:clamp(22px,2.6vw,30px)}
@@ -790,6 +793,9 @@ const GB={'iPhone Duo':['256 GB','512 GB','1 TB','2 TB'],'iPhone 18 Pro Max':['2
 'iPhone 13 Pro Max':['128 GB','256 GB','512 GB','1 TB'],'iPhone 13 Pro':['128 GB','256 GB','512 GB','1 TB'],'iPhone 13':['128 GB','256 GB','512 GB']};
 const MODS={'Lacrado':['iPhone Duo','iPhone 18 Pro Max','iPhone 18 Pro','iPhone 17 Pro Max','iPhone 17 Pro','iPhone Air','iPhone 17','iPhone 16','iPhone 15'],
 'Seminovo':['iPhone 17 Pro Max','iPhone 17 Pro','iPhone Air','iPhone 17','iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16 Plus','iPhone 16','iPhone 16e','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15 Plus','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14 Plus','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13']};
+// Preços de encomenda (Buscador PXT + margem da loja)
+const EP={"iPhone 13":{"128 GB":[3690,2390],"512 GB":[0,2790],"256 GB":[0,2690]},"iPhone 13 Pro":{"1 TB":[0,3590],"512 GB":[0,3290],"256 GB":[0,3190],"128 GB":[0,3090]},"iPhone 13 Pro Max":{"1 TB":[0,3890],"512 GB":[0,3690],"256 GB":[0,3590],"128 GB":[0,3290]},"iPhone 14":{"256 GB":[0,2890],"128 GB":[0,2590]},"iPhone 14 Plus":{"256 GB":[0,3090],"128 GB":[0,2790]},"iPhone 14 Pro":{"512 GB":[0,3590],"256 GB":[0,3490],"128 GB":[0,3390]},"iPhone 14 Pro Max":{"1 TB":[0,4190],"512 GB":[0,4090],"256 GB":[0,3890],"128 GB":[0,3690]},"iPhone 15":{"512 GB":[5490,3890],"256 GB":[4890,3590],"128 GB":[4290,3290]},"iPhone 15 Plus":{"256 GB":[5190,3790],"128 GB":[0,3390]},"iPhone 15 Pro":{"1 TB":[0,4490],"512 GB":[0,4390],"256 GB":[0,4090],"128 GB":[0,3990]},"iPhone 15 Pro Max":{"256 GB":[5990,4390],"1 TB":[0,4890],"512 GB":[0,4790]},"iPhone 16":{"128 GB":[4990,4190],"512 GB":[0,4790],"256 GB":[0,4690]},"iPhone 16 Plus":{"256 GB":[6390,5090],"128 GB":[5890,4290],"512 GB":[0,5190]},"iPhone 16 Pro":{"256 GB":[6490,5090],"512 GB":[0,5590],"128 GB":[0,4690]},"iPhone 16 Pro Max":{"512 GB":[7690,5590],"256 GB":[7290,5290],"1 TB":[0,6290]},"iPhone 16e":{"256 GB":[4190,0],"128 GB":[3890,3290]},"iPhone 17":{"256 GB":[5990,5290]},"iPhone 17 Pro":{"512 GB":[8890,7190],"256 GB":[7890,6890]},"iPhone 17 Pro Max":{"2 TB":[11890,10290],"1 TB":[10990,9290],"512 GB":[8890,7990],"256 GB":[8090,7390]},"iPhone 17e":{"512 GB":[5490,0],"256 GB":[4890,0]},"iPhone 18 Pro":{"1 TB":[12990,0],"512 GB":[10390,0],"256 GB":[8790,0]},"iPhone 18 Pro Max":{"2 TB":[19290,0],"1 TB":[13890,0],"512 GB":[10790,0],"256 GB":[9390,0]},"iPhone Air":{"1 TB":[6890,5790],"512 GB":[7190,5890],"256 GB":[6190,5390]},"iPhone Duo":{"2 TB":[23490,0],"1 TB":[20990,0],"512 GB":[15890,0],"256 GB":[14690,0]}},EPD='18/12/2026';window.EP=EP;
+const epr=()=>{const r=EP[S.m]&&EP[S.m][S.g];return r?r[S.c==='Lacrado'?0:1]||0:0};
 const S={c:'Lacrado',m:'iPhone 17 Pro Max',g:'256 GB'};
 const chips=(el,list,key)=>{el.innerHTML=list.map(v=>`<button type="button" class="opt" aria-pressed="${S[key]===v}">${v}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.textContent;cfg()}};
 const cfg=()=>{if(!MODS[S.c].includes(S.m))S.m=MODS[S.c][0];const g=GB[S.m]||['128 GB','256 GB','512 GB'];if(!g.includes(S.g))S.g=g[0];chips($('mCond'),['Lacrado','Seminovo'],'c');chips($('mModel'),MODS[S.c],'m');chips($('mGb'),g,'g');upd()};
@@ -798,9 +804,9 @@ $('eM').innerHTML=[...new Set(TV.map(x=>x[0]))].map(m=>`<option>${m}</option>`).
 const eGf=()=>{const m=$('eM').value;$('eG').innerHTML=TV.filter(x=>x[0]===m).map(x=>`<option>${x[1]}</option>`).join('')};eGf();
 $('eQ').innerHTML=TQ.map(([k,l])=>`<div class="q"><span>${l}</span><div class="yn"><button type="button" data-ek="${k}" data-v="0">Não</button><button type="button" data-ek="${k}" data-v="1">Sim</button></div></div>`).join('');
 const eCalc=()=>{const r=TV.find(x=>x[0]===$('eM').value&&x[1]===$('eG').value);if(!r)return null;return {r,v:Math.max(0,r[2]-(ES.b?r[3]:0)-(ES.t?r[4]:0)-(ES.m?r[5]:0))}};
-const msg=()=>{const c=$('mColor').value.trim();let t='';if($('mTroca').checked){const e=eCalc();const st=TQ.filter(([k])=>ES[k]).map(([,l])=>l.toLowerCase()).join('; ')||'sem problemas';const bt=$('eB').value.trim();if(e)t=`\nMeu iPhone para troca: ${e.r[0]} ${e.r[1]}, bateria ${bt?bt.replace('%','')+'%':'não informada'}, ${st}. O site estimou até ${brl2(e.v)}.`}return `Olá, Drago Import! Quero encomendar um ${S.m} ${S.g} ${S.c.toLowerCase()}${c?', cor '+c:''}.${t}\nQual o preço de hoje?`};
+const msg=()=>{const c=$('mColor').value.trim();let t='';if($('mTroca').checked){const e=eCalc();const st=TQ.filter(([k])=>ES[k]).map(([,l])=>l.toLowerCase()).join('; ')||'sem problemas';const bt=$('eB').value.trim();if(e)t=`\nMeu iPhone para troca: ${e.r[0]} ${e.r[1]}, bateria ${bt?bt.replace('%','')+'%':'não informada'}, ${st}. O site estimou até ${brl2(e.v)}.`}return `Olá, Drago Import! Quero encomendar um ${S.m} ${S.g} ${S.c.toLowerCase()}${c?', cor '+c:''}.${epr()?` Vi no site por ${brl(epr())} no Pix.`:''}${t}\n${epr()?'Quero fechar.':'Qual o preço de hoje?'}`};
 const IM={'iPhone 17 Pro Max':'m17pm','iPhone 17 Pro':'hero','iPhone 16':'m16','iPhone 15':'m15'};
-const upd=()=>{{const ci=cimg(S.m);$('mImgW').hidden=!ci;if(ci){$('mImg').src=ci;$('mImg').alt=S.m;$('mImgW').style.setProperty('--u',`url('${ci}')`)}}const tr=$('mTroca').checked;$('tPan').hidden=!tr;if(tr){const e=eCalc();$('eVal').textContent=e?brl2(e.v):'';$('eNote').hidden=!ES.p;$('eQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(ES[b.dataset.ek]===+b.dataset.v)))}$('mSpecB').dataset.spec=S.m;$('mSpecB').hidden=!SP[S.m];$('mSpecB').textContent='Ver ficha técnica do '+S.m;const c=$('mColor').value.trim();$('mSum').innerHTML='Sua encomenda: <b></b>';$('mSum').querySelector('b').textContent=`${S.m} · ${S.g} · ${S.c}${c?' · '+c:''}${$('mTroca').checked?' · troca: '+$('eM').value+' '+$('eG').value:''}`;$('mSend').href=wa(msg())};
+const upd=()=>{{const ci=cimg(S.m);$('mImgW').hidden=!ci;if(ci){$('mImg').src=ci;$('mImg').alt=S.m;$('mImgW').style.setProperty('--u',`url('${ci}')`)}}const tr=$('mTroca').checked;$('tPan').hidden=!tr;if(tr){const e=eCalc();$('eVal').textContent=e?brl2(e.v):'';$('eNote').hidden=!ES.p;$('eQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(ES[b.dataset.ek]===+b.dataset.v)))}$('mSpecB').dataset.spec=S.m;$('mSpecB').hidden=!SP[S.m];$('mSpecB').textContent='Ver ficha técnica do '+S.m;const c=$('mColor').value.trim();$('mSum').innerHTML='Sua encomenda: <b></b>';$('mSum').querySelector('b').textContent=`${S.m} · ${S.g} · ${S.c}${c?' · '+c:''}${$('mTroca').checked?' · troca: '+$('eM').value+' '+$('eG').value:''}`;$('mSend').href=wa(msg());const pr=epr();$('mPr').hidden=false;if(pr){const e=$('mTroca').checked?eCalc():null,d=e?Math.max(0,pr-e.v):0;$('mPr').innerHTML=`<span class="epl">Preço de hoje</span><b class="epv">${brl(pr)}</b><span class="epx">à vista no Pix · ou 21x de ${brl2(pz(pr,21))}</span>${e?`<span class="epd">Com seu ${e.r[0]} na troca, a diferença fica <b>${brl(d)}</b>${d?` ou 21x de ${brl2(pz(d,21))}`:''}</span>`:''}<small>Preço de ${EPD}. Pode variar com o dólar e a cor escolhida.</small>`;$('mSend').textContent='Quero encomendar'}else{$('mPr').innerHTML='<span class="epl">Preço sob consulta</span><small>Esse modelo a gente cota na hora pelo WhatsApp.</small>';$('mSend').textContent='Pedir preço no WhatsApp'}};
 $('mColor').addEventListener('input',upd);$('mTroca').addEventListener('change',upd);
 $('eQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;ES[b.dataset.ek]=+b.dataset.v;upd()};$('eM').onchange=()=>{eGf();upd()};$('eG').onchange=upd;$('eB').addEventListener('input',()=>{const n=parseInt($('eB').value);if(n>0&&n<=100)ES.b=n<80?1:0;upd()});
 cfg();
@@ -996,12 +1002,13 @@ const RW=[['Lançamento',m=>g(m,['Lançamento']),v=>parseInt(v)||0,1],
 ['Bateria',m=>{const r=g(m,['Bateria']).match(/(\d+)\s*h/);return r?'até '+r[1]+' h de vídeo':'—'},v=>parseInt((v.match(/(\d+)/)||[0,0])[1]),1],
 ['Peso',m=>g(m,['Peso']),v=>parseInt(v)||0,-1]];
 const low=m=>{const p=ST.filter(x=>x[0]===m).map(x=>x[4]);return p.length?Math.min(...p):0};
+const elow=m=>{const r=(window.EP||{})[m];if(!r)return 0;const v=Object.values(r).flat().filter(x=>x>0);return v.length?Math.min(...v):0};
 const opts=ORD.map(m=>`<option>${m}</option>`).join('');$('cmA').innerHTML=opts;$('cmB').innerHTML=opts;
 $('cmA').value=ST.some(x=>x[0]==='iPhone 16 Pro')?'iPhone 16 Pro':'iPhone 17 Pro Max';$('cmB').value=ST.some(x=>x[0]==='iPhone 15 Pro Max')?'iPhone 15 Pro Max':'iPhone 16';
-const card=m=>{const p=low(m),im=(cimg(m)||'').replace('img/cat/','img/cmp/');return `<div class="cmc">${im?`<img src="${im}" alt="${m}" loading="lazy">`:''}<h3>${m}</h3>${p?`<div class="cmpr">${brl(p)}<small>pronta entrega · Pix</small></div>`:`<div class="cmq">Preço sob consulta<br><small>cotado no dia, no WhatsApp</small></div>`}<button type="button" class="pc spb" data-spec="${m}" style="margin-top:4px">Ficha completa</button></div>`};
+const card=m=>{const p=low(m),im=(cimg(m)||'').replace('img/cat/','img/cmp/');return `<div class="cmc">${im?`<img src="${im}" alt="${m}" loading="lazy">`:''}<h3>${m}</h3>${p?`<div class="cmpr">${brl(p)}<small>pronta entrega · Pix</small></div>`:(elow(m)?`<div class="cmpr"><small style="display:block">encomenda, preço de hoje</small>${brl(elow(m))}<small>Pix</small></div>`:`<div class="cmq">Preço sob consulta<br><small>cotado no dia, no WhatsApp</small></div>`)}<button type="button" class="pc spb" data-spec="${m}" style="margin-top:4px">Ficha completa</button></div>`};
 const draw=()=>{const A=$('cmA').value,B=$('cmB').value;$('cmH').innerHTML=card(A)+'<div></div>'+card(B);
 $('cmR').innerHTML=RW.map(([l,vf,f,d])=>{const a=vf(A),b=vf(B);let wa='',wb='';if(f&&d&&A!==B){const x=f(a,A),y=f(b,B);if(x&&y&&x!==y){if((x-y)*d>0)wa=' class="win"';else wb=' class="win"'}}return `<div class="cmrow"><b${wa}>${a}</b><span>${l}</span><b${wb}>${b}</b></div>`}).join('');
-const pa=low(A),pb=low(B);let t;
+const pa=low(A)||elow(A),pb=low(B)||elow(B);let t;
 if(A===B)t='Escolha dois modelos diferentes para comparar.';
 else if(pa&&pb){const c=pa<pb?A:B,d=Math.abs(pa-pb);t=`O <b>${c}</b> sai <b>${brl(d)}</b> mais barato. Veja em verde o que o outro tem a mais.`}
 else t='Modelo por encomenda: o preço é cotado no dia, pelo WhatsApp.';
