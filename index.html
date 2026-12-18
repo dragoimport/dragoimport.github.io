@@ -334,6 +334,12 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .spr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .spr span{color:var(--mute)}.spr b{font-weight:600}
 .spb{color:var(--fire2)!important}
+.byp{color:var(--gold);font:800 18px Inter,sans-serif;margin-top:4px}
+.byq{font-size:19px;font-weight:700;margin:14px 0 12px}
+.byo{display:grid;gap:10px}.byo .btn{text-align:center}
+.byh{color:var(--mute);font-size:13px;margin:10px 0 0}
+.bydf{margin-top:8px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.bydf b{font-size:22px;color:#7dffb0}.bydf small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .spm{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px}
 .spm.on{display:grid}
 .spm .sh2{position:absolute;inset:0;background:rgba(0,0,0,.65)}
@@ -639,6 +645,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 </style>
 <a class="wfab" id="wfab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.3-3.7-.3-.4c-1.2-1.7-1.8-3.7-1.8-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <div class="spm" id="specM" role="dialog" aria-modal="true" aria-labelledby="specT"><div class="sh2" id="specS"></div><div class="pn"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 id="specT"></h3><button class="x" id="specX" aria-label="Fechar">×</button></div><div id="specB"></div><p style="color:var(--mute);font-size:13px;margin:14px 0 0">Especificações oficiais da Apple. Bateria em horas de reprodução de vídeo.</p></div></div>
+<div class="spm" id="buyM" role="dialog" aria-modal="true" aria-labelledby="buyT"><div class="sh2" id="buyS"></div><div class="pn">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px"><div><h3 id="buyT"></h3><div id="buyP" class="byp"></div></div><button class="x" id="buyX" aria-label="Fechar">×</button></div>
+<div id="buyQ"><p class="byq">Vai dar algum iPhone na troca?</p><div class="byo"><button type="button" class="btn full" id="buyY">Sim, tenho um na troca</button><a class="btn ghost full" id="buyN" target="_blank" rel="noopener" href="#">Não, quero só comprar</a></div><p class="byh">Na troca, você paga só a diferença.</p></div>
+<div id="buyT2" hidden>
+<div class="lbl" style="margin-top:6px">Seu iPhone atual</div>
+<div class="tg2"><select class="field" id="bM" aria-label="Modelo do seu iPhone"></select><select class="field" id="bG" aria-label="Armazenamento do seu iPhone"></select></div>
+<label for="bB" style="display:block;font-size:14px;color:var(--mute);margin:10px 0 6px">Saúde da bateria (%), se souber</label><input class="field" id="bB" inputmode="numeric" placeholder="Ex.: 85">
+<div class="qs" id="bQ" style="margin-top:8px"></div>
+<div id="bRes"><div class="tvres" style="margin-top:12px"><span>Seu iPhone vale até</span><b id="bVal"></b></div>
+<div class="bydf"><span>Você paga a diferença</span><b id="bDif"></b><small id="bPar"></small></div>
+<div id="bNote" class="tvnote" hidden>Peça trocada ou defeito: o valor depende da avaliação na loja.</div>
+<p class="byh" style="margin:10px 0">Valor estimado. A avaliação final é feita quando recebemos o seu aparelho.</p></div>
+<a class="btn full" id="bSend" target="_blank" rel="noopener" href="#">Enviar no WhatsApp</a>
+<button type="button" class="btn ghost full" id="bBack" style="margin-top:8px">Voltar</button>
+</div></div></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Carrinho">
 <div class="shade" id="shade"></div>
 <div class="panel">
@@ -750,7 +771,7 @@ const mods=['Todos',...new Set(ST.map(x=>x[0]))];
 const renderStock=()=>{
 $('sFil').innerHTML=mods.length>2?mods.map(m=>`<button type="button" class="opt" aria-pressed="${m===sf}">${m}</button>`).join(''):'';
 const L=ST.filter(x=>sf==='Todos'||x[0]===sf);const V=(sall||sf!=='Todos')?L:L.slice(0,8);
-$('slist').innerHTML=V.map(x=>{const [m,c,g,bt,p,o,rp,rg]=x,L=x.L,R=x.R,rb=R&&!o&&!rp?'<span class="lacb revb">🔧 EM REVISÃO</span>':'';return `<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':L?'<span class="lacb">✦ LACRADO ✦</span>':rb}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci">${rb}<img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top">${c?`<span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · `:''}${g}</div><h3>${m}</h3><div class="meta">${L?'Novo, lacrado na caixa · 1 ano de garantia':(bt?'Bateria '+bt+'%':'Bateria: consultar')+' · '+gar(m)}</div>${R?'<div class="rvx">Passando por revisão no nosso laboratório, fica pronto em breve. Já dá para reservar!</div>':''}${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${L?'lacrado':'seminovo'} por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':R?' (em revisão)':''} e quero comprar.`)}">Quero este</a></div>`}).join('');
+$('slist').innerHTML=V.map(x=>{const [m,c,g,bt,p,o,rp,rg]=x,L=x.L,R=x.R,rb=R&&!o&&!rp?'<span class="lacb revb">🔧 EM REVISÃO</span>':'';return `<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':L?'<span class="lacb">✦ LACRADO ✦</span>':rb}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci">${rb}<img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top">${c?`<span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · `:''}${g}</div><h3>${m}</h3><div class="meta">${L?'Novo, lacrado na caixa · 1 ano de garantia':(bt?'Bateria '+bt+'%':'Bateria: consultar')+' · '+gar(m)}</div>${R?'<div class="rvx">Passando por revisão no nosso laboratório, fica pronto em breve. Já dá para reservar!</div>':''}${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" data-buy="${m}|${g}|${c}|${p}|${L?'lacrado':'seminovo'}${o?' (oferta)':rp?' (super oportunidade)':R?' (em revisão)':''}" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${L?'lacrado':'seminovo'} por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':R?' (em revisão)':''} e quero comprar.`)}">Quero este</a></div>`}).join('');
 $('sMore').hidden=!(L.length>8&&!sall&&sf==='Todos');
 };
 $('sFil').onclick=e=>{const b=e.target.closest('button');if(!b)return;sf=b.textContent;renderStock()};
@@ -1028,6 +1049,25 @@ const mdraw=()=>{const r=MN[+$('mnM').value],m=r[0];
 $('mnG').innerHTML=SV.map(([n,ic,d,k])=>{const v=r[k];return v?`<div class="mns"><span class="ic" aria-hidden="true">${ic}</span><h3>${n}</h3><small>${d}</small><span class="av">à vista</span><div class="pv">${brl(v)}</div><span class="pq">ou 12x de ${brl2(pz(v,12))}</span><a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Quero agendar a manutenção: ${n} do ${m}, por ${brl(v)}.`)}">Agendar</a></div>`:`<div class="mns na"><span class="ic" aria-hidden="true">${ic}</span><h3>${n}</h3><small>${d}</small><div class="pv">Sob consulta</div><a class="btn ghost" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Queria um orçamento de ${n} para o ${m}.`)}">Consultar</a></div>`}).join('');
 $('mnO').href=wa(`Olá, Drago Import! Meu ${m} está com um problema e queria um orçamento de manutenção.`)};
 $('mnM').onchange=mdraw;mdraw()}
+
+// Pronta entrega: pergunta da troca antes do WhatsApp
+{let B=null;const BS={};
+const bOpen=d=>{const [m,g,c,p,t]=d.split('|');B={m,g,c,p:+p,t};$('buyT').textContent=`${m} ${g}${c?' · '+c:''}`;$('buyP').textContent=brl(B.p)+' à vista no Pix';$('buyQ').hidden=false;$('buyT2').hidden=true;$('buyN').href=wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${t} por ${brl(B.p)} e quero comprar.`);$('buyM').classList.add('on')};
+const bClose=()=>$('buyM').classList.remove('on');
+$('bM').innerHTML='<option value="">Qual é o seu iPhone?</option>'+[...new Set(TV.map(x=>x[0]))].map(m=>`<option>${m}</option>`).join('');
+const bGf=()=>{const m=$('bM').value;$('bG').innerHTML=m?'':'<option value="">GB</option>';$('bG').innerHTML+=TV.filter(x=>x[0]===m).map(x=>`<option>${x[1]}</option>`).join('')};bGf();
+$('bQ').innerHTML=TQ.map(([k,l])=>`<div class="q"><span>${l}</span><div class="yn"><button type="button" data-bk="${k}" data-v="0">Não</button><button type="button" data-bk="${k}" data-v="1">Sim</button></div></div>`).join('');
+const bUpd=()=>{if(!B)return;const r=TV.find(x=>x[0]===$('bM').value&&x[1]===$('bG').value);const v=r?Math.max(0,r[2]-(BS.b?r[3]:0)-(BS.t?r[4]:0)-(BS.m?r[5]:0)):0;const d=Math.max(0,B.p-v);$('bRes').hidden=!r;$('bSend').style.display=r?'':'none';if(!r)return;
+$('bVal').textContent=brl2(v);$('bDif').textContent=brl(d);$('bPar').textContent=d>0?`no Pix, ou 21x de ${brl2(pz(d,21))} no cartão`:'Seu aparelho cobre o valor. Fale com a gente!';$('bNote').hidden=!BS.p;
+$('bQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(BS[b.dataset.bk]===+b.dataset.v)));
+const st=TQ.filter(([k])=>BS[k]).map(([,l])=>l.toLowerCase()).join('; ')||'sem problemas';const bt=$('bB').value.trim();
+$('bSend').href=wa(`Olá, Drago Import! Vi no site o ${B.m} ${B.g} ${B.c} ${B.t} por ${brl(B.p)} e quero comprar.\nQuero dar na troca: ${$('bM').value} ${$('bG').value}, bateria ${bt?bt.replace('%','')+'%':'não informada'}, ${st}. O site estimou até ${brl2(v)}, diferença de ${brl(d)}.`)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-buy]');if(!a)return;e.preventDefault();bOpen(a.dataset.buy)},true);
+$('buyY').onclick=()=>{$('buyQ').hidden=true;$('buyT2').hidden=false;bUpd()};$('bBack').onclick=()=>{$('buyQ').hidden=false;$('buyT2').hidden=true};
+$('buyN').addEventListener('click',()=>setTimeout(bClose,300));$('bSend').addEventListener('click',()=>setTimeout(bClose,300));
+$('buyX').onclick=bClose;$('buyS').onclick=bClose;document.addEventListener('keydown',e=>{if(e.key==='Escape')bClose()});
+$('bQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;BS[b.dataset.bk]=+b.dataset.v;bUpd()};$('bM').onchange=()=>{bGf();bUpd()};$('bG').onchange=bUpd;
+$('bB').addEventListener('input',()=>{const n=parseInt($('bB').value);if(n>0&&n<=100)BS.b=n<80?1:0;bUpd()});}
 
 }
 </script>
