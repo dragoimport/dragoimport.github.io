@@ -216,6 +216,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 @media(prefers-reduced-motion:reduce){.sc.opp,.opb{animation:none}}
 @media(max-width:600px){.opb{font-size:9px;letter-spacing:.01em;padding:5px 8px}.opx b{font-size:13px}}
 .lacb{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:900 12px Inter,sans-serif;letter-spacing:.1em;color:#2a1600;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,#b8862b,#f5d78e,#fff3c4,#f5d78e,#b8862b);background-size:300% 100%;box-shadow:0 0 16px rgba(245,215,142,.6);animation:fireG 3s linear infinite}
+
+.revb{background:linear-gradient(90deg,#ff8a2b,#ffb347);color:#2a0c00;box-shadow:0 0 16px rgba(255,138,43,.6);animation:none}
+.rvx{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(255,138,43,.12);border:1px solid rgba(255,138,43,.35);color:#ffc58f;font-size:12.5px;line-height:1.35}
 @media(max-width:600px){.lacb{font-size:10px;padding:5px 10px}}
 .fire{position:absolute;bottom:10px;left:50%;margin-left:-52px;white-space:nowrap;z-index:3;font:900 13px Inter,sans-serif;letter-spacing:.06em;color:#fff;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#ff2d1f,#ff7a1f,#ffc23d,#ff7a1f,#ff2d1f);background-size:300% 100%;box-shadow:0 0 18px rgba(255,80,20,.8);animation:fireG 1.8s linear infinite,fireF 1.2s ease-in-out infinite}
 @keyframes fireG{to{background-position:300% 0}}
@@ -715,10 +718,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spec]');if
 const ST=[
 ['iPhone 18 Pro Max','Prateado','256 GB',null,9190,'Lacrado'],
 ['iPhone 18 Pro','Preto','256 GB',null,8890,'Lacrado'],
-['iPhone 16 Pro Max','Titânio deserto','256 GB',89,4690],
 ['iPhone 16','Branco','128 GB',90,4090],
 ['iPhone 15 Pro','Preto','512 GB',83,4090],
+['iPhone 15 Pro','','256 GB',79,3790],
 ['iPhone 15 Pro','Titânio natural','128 GB',87,3690],
+['iPhone 13 Pro Max','Dourado','128 GB',75,3600,'Revisao'],
 ['iPhone 14 Pro','Preto','128 GB',88,2990],
 ['iPhone 13','Meia-noite','128 GB',81,2100],
 ['iPhone 13','Preto','128 GB',74,2090],
@@ -727,11 +731,11 @@ const ST=[
 ['iPhone 13','Meia-noite','256 GB',71,1990],
 ['iPhone 13','Azul','256 GB',74,1990],
 ['iPhone 12','Branco','64 GB',77,1390],
-['iPhone 11','Preto','64 GB',75,1000],
+['iPhone 11','Preto','64 GB',75,990],
 ['iPhone 11','Preto','128 GB',88,990]];
 $('slist').innerHTML='';
 // Lacrados: 6º campo 'Lacrado' no ST
-ST.forEach(x=>{x.L=x[5]==='Lacrado';x.length=5});
+ST.forEach(x=>{x.L=x[5]==='Lacrado';x.R=x[5]==='Revisao';x.length=5});
 // Promoções: 'Modelo|Cor|GB':preço. Só vale se for menor que o preço do sistema.
 const PROMO={'iPhone 17 Pro Max|Laranja|512 GB':7190};
 ST.forEach(x=>{const v=PROMO[x[0]+'|'+x[1]+'|'+x[2]];if(v&&v<x[4]){x[5]=x[4];x[4]=v}});
@@ -746,7 +750,7 @@ const mods=['Todos',...new Set(ST.map(x=>x[0]))];
 const renderStock=()=>{
 $('sFil').innerHTML=mods.length>2?mods.map(m=>`<button type="button" class="opt" aria-pressed="${m===sf}">${m}</button>`).join(''):'';
 const L=ST.filter(x=>sf==='Todos'||x[0]===sf);const V=(sall||sf!=='Todos')?L:L.slice(0,8);
-$('slist').innerHTML=V.map(x=>{const [m,c,g,bt,p,o,rp,rg]=x,L=x.L;return `<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':L?'<span class="lacb">✦ LACRADO ✦</span>':''}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci"><img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top"><span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · ${g}</div><h3>${m}</h3><div class="meta">${L?'Novo, lacrado na caixa · 1 ano de garantia':(bt?'Bateria '+bt+'%':'Bateria: consultar')+' · '+gar(m)}</div>${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${L?'lacrado':'seminovo'} por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':''} e quero comprar.`)}">Quero este</a></div>`}).join('');
+$('slist').innerHTML=V.map(x=>{const [m,c,g,bt,p,o,rp,rg]=x,L=x.L,R=x.R,rb=R&&!o&&!rp?'<span class="lacb revb">🔧 EM REVISÃO</span>':'';return `<div class="sc${o?' hot':''}${rp&&!o?' opp':''}">${colimg(m,c)?`<div class="fr sci one" data-m="${m}">${o?'<span class="fire">🔥 OFERTA</span>':rp?'<span class="opb">⚡ SUPER OPORTUNIDADE</span>':L?'<span class="lacb">✦ LACRADO ✦</span>':rb}<img src="${colimg(m,c)}" alt="${m} ${c}" loading="lazy" width="300" height="720"></div>`:cimg(m)?`<div class="fr sci">${rb}<img src="${cimg(m)}" alt="${m}" loading="lazy" width="960" height="720"></div>`:''}<div class="top">${c?`<span class="dot" style="background:${DOT[c]||'#888'}"></span>${c} · `:''}${g}</div><h3>${m}</h3><div class="meta">${L?'Novo, lacrado na caixa · 1 ano de garantia':(bt?'Bateria '+bt+'%':'Bateria: consultar')+' · '+gar(m)}</div>${R?'<div class="rvx">Passando por revisão no nosso laboratório, fica pronto em breve. Já dá para reservar!</div>':''}${o?`<div class="promo"><span>🔥 Economize ${brl(o-p)}</span><s>de ${brl(o)}</s></div>`:rp?`<div class="opx"><b>${g} mais barato que o de ${rg}!</b><small>Dobro de memória · o de ${rg} sai ${brl(rp)}</small></div>`:''}<div class="pr">${brl(p)}</div><small class="px">à vista no Pix</small><button type="button" class="pc" data-sim="${p}">ou 21x de ${brl2(pz(p,21))}</button>${SP[m]?`<button type="button" class="pc spb" data-spec="${m}">Ficha técnica</button>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${L?'lacrado':'seminovo'} por ${brl(p)}${o?' (oferta)':rp?' (super oportunidade)':R?' (em revisão)':''} e quero comprar.`)}">Quero este</a></div>`}).join('');
 $('sMore').hidden=!(L.length>8&&!sall&&sf==='Todos');
 };
 $('sFil').onclick=e=>{const b=e.target.closest('button');if(!b)return;sf=b.textContent;renderStock()};
