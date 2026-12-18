@@ -339,6 +339,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .byo{display:grid;gap:10px}.byo .btn{text-align:center}
 .byh{color:var(--mute);font-size:13px;margin:10px 0 0}
 .bydf{margin-top:8px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.bypr{margin-top:8px;padding:12px 16px;border-radius:14px;background:rgba(125,255,176,.08);border:1px solid rgba(125,255,176,.3);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bypr b{font-size:19px;color:#7dffb0}.bypr span{color:var(--mute);font-size:13px}
 .bydf b{font-size:22px;color:#7dffb0}.bydf small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .spm{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px}
 .spm.on{display:grid}
@@ -655,6 +656,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 <div class="qs" id="bQ" style="margin-top:8px"></div>
 <div id="bRes"><div class="tvres" style="margin-top:12px"><span>Seu iPhone vale até</span><b id="bVal"></b></div>
 <div class="bydf"><span>Você paga a diferença</span><b id="bDif"></b><small id="bPar"></small></div>
+<div id="bParW"><div class="lbl">Como quer pagar a diferença?</div><select class="field" id="bN" aria-label="Forma de pagamento da diferença"></select><div class="bypr" id="bPr"></div></div>
 <div id="bNote" class="tvnote" hidden>Peça trocada ou defeito: o valor depende da avaliação na loja.</div>
 <p class="byh" style="margin:10px 0">Valor estimado. A avaliação final é feita quando recebemos o seu aparelho.</p></div>
 <a class="btn full" id="bSend" target="_blank" rel="noopener" href="#">Enviar no WhatsApp</a>
@@ -1052,21 +1054,22 @@ $('mnM').onchange=mdraw;mdraw()}
 
 // Pronta entrega: pergunta da troca antes do WhatsApp
 {let B=null;const BS={};
-const bOpen=d=>{const [m,g,c,p,t]=d.split('|');B={m,g,c,p:+p,t};$('buyT').textContent=`${m} ${g}${c?' · '+c:''}`;$('buyP').textContent=brl(B.p)+' à vista no Pix';$('buyQ').hidden=false;$('buyT2').hidden=true;$('buyN').href=wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${t} por ${brl(B.p)} e quero comprar.`);$('buyM').classList.add('on')};
+const bOpen=d=>{const [m,g,c,p,t]=d.split('|');B={m,g,c,p:+p,t};$('buyT').textContent=`${m} ${g}${c?' · '+c:''}`;$('buyP').textContent=brl(B.p)+' à vista no Pix';$('buyQ').hidden=false;$('buyT2').hidden=true;$('bN').innerHTML='';$('buyN').href=wa(`Olá, Drago Import! Vi no site o ${m} ${g} ${c} ${t} por ${brl(B.p)} e quero comprar.`);$('buyM').classList.add('on')};
 const bClose=()=>$('buyM').classList.remove('on');
 $('bM').innerHTML='<option value="">Qual é o seu iPhone?</option>'+[...new Set(TV.map(x=>x[0]))].map(m=>`<option>${m}</option>`).join('');
 const bGf=()=>{const m=$('bM').value;$('bG').innerHTML=m?'':'<option value="">GB</option>';$('bG').innerHTML+=TV.filter(x=>x[0]===m).map(x=>`<option>${x[1]}</option>`).join('')};bGf();
 $('bQ').innerHTML=TQ.map(([k,l])=>`<div class="q"><span>${l}</span><div class="yn"><button type="button" data-bk="${k}" data-v="0">Não</button><button type="button" data-bk="${k}" data-v="1">Sim</button></div></div>`).join('');
 const bUpd=()=>{if(!B)return;const r=TV.find(x=>x[0]===$('bM').value&&x[1]===$('bG').value);const v=r?Math.max(0,r[2]-(BS.b?r[3]:0)-(BS.t?r[4]:0)-(BS.m?r[5]:0)):0;const d=Math.max(0,B.p-v);$('bRes').hidden=!r;$('bSend').style.display=r?'':'none';if(!r)return;
-$('bVal').textContent=brl2(v);$('bDif').textContent=brl(d);$('bPar').textContent=d>0?`no Pix, ou 21x de ${brl2(pz(d,21))} no cartão`:'Seu aparelho cobre o valor. Fale com a gente!';$('bNote').hidden=!BS.p;
+$('bVal').textContent=brl2(v);$('bDif').textContent=brl(d);$('bPar').textContent=d>0?'à vista no Pix':'Seu aparelho cobre o valor. Fale com a gente!';
+$('bParW').hidden=!(d>0);const n0=$('bN').value===''?21:+$('bN').value;$('bN').innerHTML='<option value="0">Pix à vista: '+brl(d)+'</option>'+Array.from({length:21},(_,i)=>i+1).map(n=>`<option value="${n}">${n}x de ${brl2(pz(d,n))} no cartão</option>`).join('');$('bN').value=String(n0);const nn=+$('bN').value;const pg=nn?`${nn}x de ${brl2(pz(d,nn))} no cartão (total ${brl2(cc(d,nn))})`:`Pix à vista, ${brl(d)}`;$('bPr').innerHTML=nn?`<b>${nn}x de ${brl2(pz(d,nn))}</b><span>Total no cartão: ${brl2(cc(d,nn))}</span>`:`<b>${brl(d)} no Pix</b><span>Melhor preço, à vista</span>`;$('bNote').hidden=!BS.p;
 $('bQ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(BS[b.dataset.bk]===+b.dataset.v)));
 const st=TQ.filter(([k])=>BS[k]).map(([,l])=>l.toLowerCase()).join('; ')||'sem problemas';const bt=$('bB').value.trim();
-$('bSend').href=wa(`Olá, Drago Import! Vi no site o ${B.m} ${B.g} ${B.c} ${B.t} por ${brl(B.p)} e quero comprar.\nQuero dar na troca: ${$('bM').value} ${$('bG').value}, bateria ${bt?bt.replace('%','')+'%':'não informada'}, ${st}. O site estimou até ${brl2(v)}, diferença de ${brl(d)}.`)};
+$('bSend').href=wa(`Olá, Drago Import! Vi no site o ${B.m} ${B.g} ${B.c} ${B.t} por ${brl(B.p)} e quero comprar.\nQuero dar na troca: ${$('bM').value} ${$('bG').value}, bateria ${bt?bt.replace('%','')+'%':'não informada'}, ${st}. O site estimou até ${brl2(v)}, diferença de ${brl(d)}.${d>0?'\nQuero pagar a diferença: '+pg+'.':''}`)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-buy]');if(!a)return;e.preventDefault();bOpen(a.dataset.buy)},true);
 $('buyY').onclick=()=>{$('buyQ').hidden=true;$('buyT2').hidden=false;bUpd()};$('bBack').onclick=()=>{$('buyQ').hidden=false;$('buyT2').hidden=true};
 $('buyN').addEventListener('click',()=>setTimeout(bClose,300));$('bSend').addEventListener('click',()=>setTimeout(bClose,300));
 $('buyX').onclick=bClose;$('buyS').onclick=bClose;document.addEventListener('keydown',e=>{if(e.key==='Escape')bClose()});
-$('bQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;BS[b.dataset.bk]=+b.dataset.v;bUpd()};$('bM').onchange=()=>{bGf();bUpd()};$('bG').onchange=bUpd;
+$('bQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;BS[b.dataset.bk]=+b.dataset.v;bUpd()};$('bM').onchange=()=>{bGf();bUpd()};$('bG').onchange=bUpd;$('bN').onchange=bUpd;
 $('bB').addEventListener('input',()=>{const n=parseInt($('bB').value);if(n>0&&n<=100)BS.b=n<80?1:0;bUpd()});}
 
 }
