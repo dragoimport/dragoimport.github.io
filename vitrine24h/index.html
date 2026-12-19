@@ -7,7 +7,23 @@
 <meta name="description" content="Crie o site profissional da sua loja de iPhone com inteligência artificial, sem programador. Vitrine de aparelhos, troca do usado, parcelamento e WhatsApp em cada produto. R$ 47.">
 <meta property="og:title" content="Vitrine 24h — site da sua loja de iPhone em 24 horas">
 <meta property="og:description" content="Sem programador e sem pagar R$ 1.000. O método completo por R$ 47.">
-<!-- PIXEL DO META: cole aqui o código do Pixel (Gerenciador de Eventos > Configurar Pixel) -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1745784767083925');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1745784767083925&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <!-- PIXEL DO TIKTOK: cole aqui o código do Pixel do TikTok -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -207,7 +223,7 @@ footer{background:#0b0d24;color:#8a8fb8;text-align:center;font-size:14px;padding
 // ===== EDITE AQUI: link do checkout da Kiwify =====
 const CHECKOUT='https://pay.kiwify.com.br/CAiQFmq';
 // ==================================================
-if(CHECKOUT)document.querySelectorAll('.cta').forEach(a=>a.href=CHECKOUT);
+if(CHECKOUT)document.querySelectorAll('.cta').forEach(a=>{a.href=CHECKOUT;a.addEventListener('click',()=>{try{fbq('track','InitiateCheckout',{value:47,currency:'BRL'})}catch(e){}})});
 const FAQ=[
  ['Preciso saber programar?','Não. Você preenche a ficha, copia, cola no Claude e segue as aulas. Não precisa escrever nenhuma linha de código.'],
  ['Preciso pagar alguma ferramenta?','Você precisa de uma conta no Claude. Para gerar um site completo, o plano pago é o recomendado. A hospedagem pode ser gratuita, e o domínio .com.br é opcional, pago por ano.'],
