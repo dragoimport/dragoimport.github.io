@@ -118,7 +118,7 @@ SEÇÕES (nesta ordem)
 4. Avaliações: depoimentos reais e link para o Google. Se a Ficha não tiver, não crie a seção.
 5. iPhones à pronta entrega: um card por aparelho com foto, modelo, GB, cor, estado, bateria, preço à vista, parcela no cartão, botão "Quero este" (WhatsApp) e "Adicionar ao carrinho". Mostre a data do estoque. Filtro por lacrado/seminovo.
 6. [OPCIONAL] Monte sua encomenda: formulário (condição, modelo, GB, cor, usado na troca) que monta a mensagem e abre o WhatsApp.
-7. [OPCIONAL] Simule no cartão: calculadora que, a partir do valor, mostra Pix e parcelas usando a tabela da Ficha. Sem tabela de taxas, o simulador manda o valor e o número de parcelas para a loja calcular pelo WhatsApp.
+7. [OPCIONAL] Simule no cartão: calculadora que, a partir do valor, mostra o preço no Pix e TODAS as parcelas, de 1x até o máximo de vezes da loja (pode ser até 24x), usando a tabela de taxas da Ficha; o cliente escolhe a parcela e o botão manda pelo WhatsApp. Nos cards da vitrine, mostre também "ou Nx de R$ …" com o máximo de parcelas. Sem tabela de taxas, o simulador manda o valor e o número de parcelas para a loja calcular pelo WhatsApp.
 8. [OPCIONAL] Avalie seu usado: formulário (aparelho, GB, estado, bateria) que envia o pedido de avaliação pelo WhatsApp.
 9. [OPCIONAL] Acessórios: produtos e preços da Ficha, com botão de compra.
 10. Como funciona a troca: 3 passos.
@@ -161,7 +161,7 @@ const STEPS=[
  {t:'Suas regras',d:'Garantia, troca, pagamento e envio. Isso evita dúvida e reclamação.',q:[
   ['garl','Garantia do lacrado','1 ano'],['gars','Garantia do seminovo','90 dias para todos os modelos'],
   ['troca','Aceita o usado na troca? Como funciona?','Sim: o cliente manda os dados, traz na loja e paga a diferença'],
-  ['pix','Pix tem desconto?','Sim, preço à vista no Pix'],['cartao','Cartão: até quantas vezes e com qual taxa?','Até 12x, com juros conforme a tabela da maquininha'],
+  ['pix','Pix tem desconto?','Sim, preço à vista no Pix'],['cartao','Cartão: até quantas vezes (até 24x) e qual a taxa de cada parcela?','Até 21x. Taxas da maquininha: 1x 4,3% · 2x 5,5% · 3x 6,4% · … · 21x 23,5%'],
   ['envio','Faz envio? Para onde?','Sim, para todo o Brasil, com seguro'],['devol','Política de devolução','7 dias para compras online']]},
  {t:'O que os clientes dizem',d:'Depoimentos reais deixam o site muito mais forte. Se não tiver, pode pular.',q:[
   ['depo','Depoimentos reais (nome + texto, com permissão)','Ana: "Comprei meu 15 e chegou perfeito!"',null,false,true],
