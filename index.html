@@ -270,6 +270,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 </style>
 <section class="band" id="iphones"><div class="wrap">
 <div class="head"><div><h2>iPhones à pronta entrega</h2><p class="lead">Seminovos revisados, prontos pra levar hoje, com capinha, película e carregador de brinde. Estoque de 22/12/2026.</p></div></div>
+<div class="pbn">🔥 <b>PROMOÇÃO EM TODO O ESTOQUE</b> · preços baixados nos iPhones à pronta entrega, por tempo limitado</div>
 <div class="fbar" id="sFil"></div>
 <div class="sgrid" id="slist"></div>
 <div style="text-align:center;margin-top:20px"><button type="button" class="btn ghost" id="sMore" hidden>Ver todos os aparelhos</button></div>
@@ -324,6 +325,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .cmc .cm3{margin:0 auto 8px;max-width:220px;border-radius:14px}
 .cmhd .cm3 img{width:auto;aspect-ratio:auto;background:none;border-radius:0}
 .cdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(255,255,255,.35)}
+.pbn{margin:0 0 16px;padding:14px 18px;border-radius:16px;background:linear-gradient(90deg,#ff3d1f,#ff8a2b);color:#fff;font-size:15px;text-align:center;box-shadow:0 10px 30px -10px rgba(255,61,31,.7);animation:pbp 2.4s ease-in-out infinite}.pbn b{font-family:Unbounded,Inter,sans-serif;letter-spacing:.03em}@keyframes pbp{50%{transform:scale(1.015)}}@media (prefers-reduced-motion:reduce){.pbn{animation:none}}
 .sfill{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:22px 16px;border:1px dashed rgba(255,138,43,.55);background:linear-gradient(135deg,rgba(255,138,43,.1),rgba(255,90,31,.03));color:var(--ink);text-decoration:none;min-height:180px}.sfill .sfi{font-size:34px}.sfill b{font:800 18px Unbounded,Inter,sans-serif}.sfill span{color:var(--mute);font-size:14px;max-width:320px}.sfill .btn{color:#1a0600;margin-top:6px;min-height:42px;font-size:14px}
 .etroc{display:flex;flex-direction:column;align-items:center;gap:2px;margin:16px 0 4px;min-height:64px;background:linear-gradient(135deg,#1fbf6a,#3ddc84);color:#04210f;font-size:16px;box-shadow:0 8px 24px -8px rgba(61,220,132,.6)}.etroc small{font:600 12.5px Inter,sans-serif;opacity:.85}
 .eprc{margin:14px 0 10px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,138,43,.16),rgba(255,90,31,.06));border:1px solid rgba(255,138,43,.45);display:grid;gap:4px}
@@ -707,7 +709,7 @@ const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const CATS=['iphone-12','iphone-12-mini','iphone-12-pro','iphone-12-pro-max','iphone-13','iphone-13-mini','iphone-13-pro','iphone-13-pro-max','iphone-14','iphone-14-plus','iphone-14-pro','iphone-14-pro-max','iphone-15','iphone-15-plus','iphone-15-pro','iphone-15-pro-max','iphone-16','iphone-16-plus','iphone-16-pro','iphone-16-pro-max','iphone-17','iphone-17-pro','iphone-17-pro-max','iphone-18-pro','iphone-18-pro-max','iphone-16e','iphone-air','iphone-duo'];
 const COR=['iphone-17-pro-max--preto','iphone-17-pro-max--prateado','iphone-17-pro-max--branco','iphone-17-pro-max--azul','iphone-17-pro-max--azul-intenso','iphone-17-pro-max--laranja','iphone-17-pro-max--laranja-cosmico','iphone-13--meia-noite','iphone-13--preto','iphone-13--estelar','iphone-13--branco','iphone-13--vermelho','iphone-13--rosa','iphone-13--azul','iphone-13--verde','iphone-14--meia-noite','iphone-14--preto','iphone-14--estelar','iphone-14--branco','iphone-14--vermelho','iphone-14--azul','iphone-14--roxo','iphone-14--amarelo','iphone-15-pro-max--preto','iphone-15-pro-max--titanio-preto','iphone-15-pro-max--branco','iphone-15-pro-max--titanio-branco','iphone-15-pro-max--azul','iphone-15-pro-max--titanio-azul','iphone-15-pro-max--titanio-natural','iphone-15-pro-max--natural','iphone-16-pro--preto','iphone-16-pro--titanio-preto','iphone-16-pro--titanio-natural','iphone-16-pro--natural','iphone-16-pro--branco','iphone-16-pro--titanio-branco','iphone-16-pro--titanio-deserto','iphone-16-pro--deserto'];
 const slg=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const ONE={'iphone-16--preto':0,'iphone-15-pro--titanio-branco':'iphone-15-pro-max--branco','iphone-15-pro--branco':'iphone-15-pro-max--branco','iphone-17-pro--laranja-cosmico':'iphone-17-pro-max--laranja','iphone-17-pro--laranja':'iphone-17-pro-max--laranja','iphone-13-pro-max--dourado':0,'iphone-11--preto':0,'iphone-16--branco':0,'iphone-18-pro-max--prateado':0,'iphone-18-pro-max--preto':0,'iphone-18-pro--preto':'iphone-18-pro-max--preto','iphone-18-pro-max--bordo':0,'iphone-18-pro--bordo':'iphone-18-pro-max--bordo','iphone-14-pro--preto':0,'iphone-16-pro-max--titanio-deserto':0,'iphone-16-pro-max--deserto':'iphone-16-pro-max--titanio-deserto','iphone-14-pro-max--preto':0,'iphone-15-pro--preto':0,'iphone-15-pro--titanio-preto':'iphone-15-pro--preto','iphone-12--branco':0,'iphone-13--branco':0,'iphone-13--estelar':'iphone-13--branco','iphone-15-pro--natural':0,'iphone-15-pro--titanio-natural':'iphone-15-pro--natural','iphone-17-pro-max--laranja':0,'iphone-17-pro-max--laranja-cosmico':'iphone-17-pro-max--laranja','iphone-15-pro-max--branco':0,'iphone-15-pro-max--titanio-branco':'iphone-15-pro-max--branco','iphone-16-pro--branco':'iphone-15-pro-max--branco','iphone-16-pro--titanio-branco':'iphone-15-pro-max--branco','iphone-14--azul':0,'iphone-13--azul':0,'iphone-13--rosa':0,'iphone-13--meia-noite':0,'iphone-13--preto':'iphone-13--meia-noite'},
+const ONE={'iphone-17-pro-max--prateado':0,'iphone-16--preto':0,'iphone-15-pro--titanio-branco':'iphone-15-pro-max--branco','iphone-15-pro--branco':'iphone-15-pro-max--branco','iphone-17-pro--laranja-cosmico':'iphone-17-pro-max--laranja','iphone-17-pro--laranja':'iphone-17-pro-max--laranja','iphone-13-pro-max--dourado':0,'iphone-11--preto':0,'iphone-16--branco':0,'iphone-18-pro-max--prateado':0,'iphone-18-pro-max--preto':0,'iphone-18-pro--preto':'iphone-18-pro-max--preto','iphone-18-pro-max--bordo':0,'iphone-18-pro--bordo':'iphone-18-pro-max--bordo','iphone-14-pro--preto':0,'iphone-16-pro-max--titanio-deserto':0,'iphone-16-pro-max--deserto':'iphone-16-pro-max--titanio-deserto','iphone-14-pro-max--preto':0,'iphone-15-pro--preto':0,'iphone-15-pro--titanio-preto':'iphone-15-pro--preto','iphone-12--branco':0,'iphone-13--branco':0,'iphone-13--estelar':'iphone-13--branco','iphone-15-pro--natural':0,'iphone-15-pro--titanio-natural':'iphone-15-pro--natural','iphone-17-pro-max--laranja':0,'iphone-17-pro-max--laranja-cosmico':'iphone-17-pro-max--laranja','iphone-15-pro-max--branco':0,'iphone-15-pro-max--titanio-branco':'iphone-15-pro-max--branco','iphone-16-pro--branco':'iphone-15-pro-max--branco','iphone-16-pro--titanio-branco':'iphone-15-pro-max--branco','iphone-14--azul':0,'iphone-13--azul':0,'iphone-13--rosa':0,'iphone-13--meia-noite':0,'iphone-13--preto':'iphone-13--meia-noite'},
 colimg=(m,c)=>{const k=slg(m)+'--'+slg(c);return k in ONE?'img/one/'+(ONE[k]||k)+'.webp':COR.includes(k)?'img/cor/'+k+'.webp':''};
 const cimg=m=>{const k=m.toLowerCase().replace(/\s+/g,'-');return CATS.includes(k)?'img/cat/'+k+'.webp':''};
 const TV=[
@@ -759,27 +761,26 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spec]');if
 
 
 const ST=[
-['iPhone 18 Pro Max','Prateado','256 GB',null,9190,'Lacrado'],
-['iPhone 18 Pro','Preto','256 GB',null,8890,'Lacrado'],
-['iPhone 17 Pro Max','Prateado','256 GB',93,7190],
-['iPhone 16','Preto','128 GB',100,4090],
-['iPhone 16','Branco','128 GB',90,4090],
-['iPhone 15 Pro','Preto','512 GB',83,4090],
-['iPhone 15 Pro','Titânio branco','128 GB',81,3890],
-['iPhone 15 Pro','Titânio natural','256 GB',79,3790],
+['iPhone 18 Pro Max','Prateado','256 GB',null,8790,'Lacrado'],
+['iPhone 18 Pro','Preto','256 GB',null,8590,'Lacrado'],
+['iPhone 15 Pro','Preto','512 GB',83,3790],
+['iPhone 16','Branco','128 GB',90,3790],
 ['iPhone 13 Pro Max','Dourado','128 GB',75,3600],
+['iPhone 16','Preto','128 GB',100,3590],
+['iPhone 15 Pro','Titânio branco','128 GB',81,3590],
+['iPhone 15 Pro','Titânio natural','256 GB',79,3490],
 ['iPhone 14 Pro','Preto','128 GB',88,2990],
-['iPhone 13','Meia-noite','128 GB',81,2100],
-['iPhone 13','Preto','128 GB',74,2090],
-['iPhone 13','Estelar','128 GB',77,2090],
-['iPhone 13','Meia-noite','256 GB',71,1990],
-['iPhone 11','Preto','64 GB',75,990]];
+['iPhone 13','Estelar','128 GB',77,1890],
+['iPhone 13','Meia-noite','128 GB',81,1790],
+['iPhone 13','Preto','128 GB',74,1790],
+['iPhone 13','Meia-noite','256 GB',71,1790],
+['iPhone 11','Preto','64 GB',75,690]];
 $('slist').innerHTML='';
 // Lacrados: 6º campo 'Lacrado' no ST
 ST.forEach(x=>{x.L=x[5]==='Lacrado';x.R=x[5]==='Revisao';x.length=5});
-// Promoções: 'Modelo|Cor|GB':preço. Só vale se for menor que o preço do sistema.
-const PROMO={'iPhone 17 Pro Max|Laranja|512 GB':7190};
-ST.forEach(x=>{const v=PROMO[x[0]+'|'+x[1]+'|'+x[2]];if(v&&v<x[4]){x[5]=x[4];x[4]=v}});
+// Promoção: 'Modelo|Cor|GB':preço ANTIGO ("de"). O preço do ST é o promocional (o do sistema). Só mostra se o antigo for maior.
+const DE={'iPhone 18 Pro Max|Prateado|256 GB':9190,'iPhone 18 Pro|Preto|256 GB':8890,'iPhone 15 Pro|Preto|512 GB':4090,'iPhone 16|Branco|128 GB':4090,'iPhone 16|Preto|128 GB':4090,'iPhone 15 Pro|Titânio branco|128 GB':3890,'iPhone 15 Pro|Titânio natural|256 GB':3790,'iPhone 13|Estelar|128 GB':2090,'iPhone 13|Meia-noite|128 GB':2100,'iPhone 13|Preto|128 GB':2090,'iPhone 13|Meia-noite|256 GB':1990,'iPhone 11|Preto|64 GB':990};
+ST.forEach(x=>{const v=DE[x[0]+'|'+x[1]+'|'+x[2]];if(v&&v>x[4])x[5]=v});
 // Super oportunidade: mais memória por menos que um de memória menor do mesmo modelo (automático)
 const SZ=g=>parseInt(g)*(/TB/.test(g)?1024:1);
 ST.forEach(x=>{const r=ST.filter(y=>y[0]===x[0]&&y.L===x.L&&SZ(y[2])<SZ(x[2])&&y[4]>x[4]);if(r.length){const t=r.reduce((a,b)=>b[4]>a[4]?b:a);x[6]=t[4];x[7]=t[2]}});
