@@ -763,10 +763,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spec]');if
 const ST=[
 ['iPhone 15 Pro','Preto','512 GB',83,3790],
 ['iPhone 16','Branco','128 GB',90,3790],
-['iPhone 13 Pro Max','Dourado','128 GB',75,2690],
 ['iPhone 16','Preto','128 GB',100,3790],
 ['iPhone 15 Pro','Titânio branco','128 GB',81,3590],
 ['iPhone 15 Pro','Titânio natural','256 GB',79,3590],
+['iPhone 13 Pro Max','Dourado','128 GB',75,2690],
 ['iPhone 14 Pro','Preto','128 GB',88,2690],
 ['iPhone 13','Estelar','128 GB',77,1890],
 ['iPhone 13','Meia-noite','128 GB',81,1890],
@@ -777,7 +777,7 @@ $('slist').innerHTML='';
 // Lacrados: 6º campo 'Lacrado' no ST
 ST.forEach(x=>{x.L=x[5]==='Lacrado';x.R=x[5]==='Revisao';x.length=5});
 // Promoção: 'Modelo|Cor|GB':preço ANTIGO ("de"). O preço do ST é o promocional (o do sistema). Só mostra se o antigo for maior.
-const DE={'iPhone 18 Pro Max|Prateado|256 GB':9190,'iPhone 18 Pro|Preto|256 GB':8890,'iPhone 15 Pro|Preto|512 GB':4090,'iPhone 16|Branco|128 GB':4090,'iPhone 16|Preto|128 GB':4090,'iPhone 15 Pro|Titânio branco|128 GB':3890,'iPhone 15 Pro|Titânio natural|256 GB':3790,'iPhone 13|Estelar|128 GB':2090,'iPhone 13|Meia-noite|128 GB':2100,'iPhone 13|Preto|128 GB':2090,'iPhone 13|Meia-noite|256 GB':1990,'iPhone 11|Preto|64 GB':990};
+const DE={'iPhone 18 Pro Max|Prateado|256 GB':9190,'iPhone 18 Pro|Preto|256 GB':8890,'iPhone 15 Pro|Preto|512 GB':4090,'iPhone 16|Branco|128 GB':4090,'iPhone 16|Preto|128 GB':4090,'iPhone 15 Pro|Titânio branco|128 GB':3890,'iPhone 15 Pro|Titânio natural|256 GB':3790,'iPhone 13|Estelar|128 GB':2090,'iPhone 13|Meia-noite|128 GB':2100,'iPhone 13|Preto|128 GB':2090,'iPhone 13|Meia-noite|256 GB':1990,'iPhone 11|Preto|64 GB':990,'iPhone 14 Pro|Preto|128 GB':2990,'iPhone 13 Pro Max|Dourado|128 GB':3600};
 ST.forEach(x=>{const v=DE[x[0]+'|'+x[1]+'|'+x[2]];if(v&&v>x[4])x[5]=v});
 // Super oportunidade: mais memória por menos que um de memória menor do mesmo modelo (automático)
 const SZ=g=>parseInt(g)*(/TB/.test(g)?1024:1);
