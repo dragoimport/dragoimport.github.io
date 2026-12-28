@@ -297,6 +297,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 <div class="steps2"><span>1 Ano de Garantia</span><span>Lacrado ou seminovo</span><span>Aceitamos seu usado na troca</span></div>
 <div class="encimg fr" id="mImgW" style="margin-top:20px"><img id="mImg" alt="" width="900" height="600"></div>
 </div>
+<div class="encR"><div class="ptabs" id="pTabs" role="tablist" aria-label="Tipo de produto"><button type="button" class="opt" aria-pressed="true">iPhone</button><button type="button" class="opt" aria-pressed="false">iPad</button><button type="button" class="opt" aria-pressed="false">Apple Watch</button><button type="button" class="opt" aria-pressed="false">MacBook</button></div>
 <article class="card encoffc"><span class="eoi">📦</span><h3>Encomendas indisponíveis no momento</h3><p>Estamos de recesso de fim de ano. As encomendas voltam a partir de <b>04/01</b>.</p><p>Enquanto isso, confira os iPhones à pronta entrega.</p><a class="btn" href="#iphones">Ver iPhones à pronta entrega</a></article>
 <article class="card cfg">
 <div class="lbl" style="margin-top:0">Condição</div><div class="opts" id="mCond"></div>
@@ -320,6 +321,17 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 <div class="summary" id="mSum"></div>
 <a class="btn full" id="mSend" href="#" target="_blank" rel="noopener">Pedir preço no WhatsApp</a>
 </article>
+<article class="card cfg2" id="oCfg" hidden>
+<div class="lbl" style="margin-top:0">Condição</div><div class="opts" id="oCond"></div>
+<div class="lbl">Modelo</div><div class="opts" id="oModel"></div>
+<div class="lbl" id="oGl">Armazenamento</div><div class="opts" id="oGb"></div>
+<div class="lbl" id="oXl">Conexão</div><div class="opts" id="oX"></div>
+<div class="lbl"><label for="oColor">Cor preferida</label></div>
+<input class="field" id="oColor" placeholder="Ex.: prateado, azul, meia-noite">
+<div class="eprc" id="oPr"><span class="epl">Preço sob consulta</span><small>A gente cota na hora pelo WhatsApp, com o melhor preço do dia.</small></div>
+<div class="summary" id="oSum"></div>
+<a class="btn full" id="oSend" href="#" target="_blank" rel="noopener">Pedir preço no WhatsApp</a>
+</article></div>
 </div></section>
 
 <style>
@@ -327,6 +339,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inlin
 .cmhd .cm3 img{width:auto;aspect-ratio:auto;background:none;border-radius:0}
 .cdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(255,255,255,.35)}
 .pbn{margin:0 0 16px;padding:14px 18px;border-radius:16px;background:linear-gradient(90deg,#ff3d1f,#ff8a2b);color:#fff;font-size:15px;text-align:center;box-shadow:0 10px 30px -10px rgba(255,61,31,.7);animation:pbp 2.4s ease-in-out infinite}.pbn b{font-family:Unbounded,Inter,sans-serif;letter-spacing:.03em}@keyframes pbp{50%{transform:scale(1.015)}}@media (prefers-reduced-motion:reduce){.pbn{animation:none}}
+.encR{display:flex;flex-direction:column;gap:14px;min-width:0}.ptabs{display:flex;gap:8px;flex-wrap:wrap}.ptabs .opt{flex:1 1 auto;min-width:110px;font-weight:700}
 .rcs{background:linear-gradient(90deg,#0f5132,#1c7c4f,#0f5132);color:#fff;text-align:center;font:600 14px Inter,sans-serif;padding:10px 16px;letter-spacing:.01em}.rcs b{color:#ffe08a}
 .enc.off .cfg{display:none}.encoffc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:36px 24px;border:1px dashed rgba(255,138,43,.55)}.encoffc .eoi{font-size:46px}.encoffc h3{font:800 22px Unbounded,Inter,sans-serif;margin:0}.encoffc p{color:var(--mute);margin:0;max-width:380px}.encoffc p b{color:var(--gold)}.encoffc .btn{margin-top:8px}
 .enc:not(.off) .encoffc{display:none}
@@ -1104,6 +1117,19 @@ $('buyN').addEventListener('click',()=>setTimeout(bClose,300));$('bSend').addEve
 $('buyX').onclick=bClose;$('buyS').onclick=bClose;document.addEventListener('keydown',e=>{if(e.key==='Escape')bClose()});
 $('bQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;BS[b.dataset.bk]=+b.dataset.v;bUpd()};$('bM').onchange=()=>{bGf();bUpd()};$('bG').onchange=bUpd;$('bN').onchange=bUpd;
 $('bB').addEventListener('input',()=>{const n=parseInt($('bB').value);if(n>0&&n<=100)BS.b=n<80?1:0;bUpd()});}
+
+// Encomenda de outros produtos Apple (iPad, Apple Watch, MacBook) — preço sob consulta
+{const OP={'iPad':{m:['iPad','iPad mini','iPad Air 11"','iPad Air 13"','iPad Pro 11"','iPad Pro 13"'],g:m=>/Pro/.test(m)?['256 GB','512 GB','1 TB','2 TB']:/Air/.test(m)?['128 GB','256 GB','512 GB','1 TB']:['128 GB','256 GB','512 GB'],gl:'Armazenamento',x:()=>['Wi-Fi','Wi-Fi + Celular (5G)'],xl:'Conexão'},
+'Apple Watch':{m:['Apple Watch SE','Apple Watch Series','Apple Watch Ultra'],g:m=>/SE/.test(m)?['40 mm','44 mm']:/Ultra/.test(m)?['49 mm']:['42 mm','46 mm'],gl:'Tamanho da caixa',x:m=>/Ultra/.test(m)?['GPS + Celular']:['GPS','GPS + Celular'],xl:'Conexão'},
+'MacBook':{m:['MacBook Air 13"','MacBook Air 15"','MacBook Pro 14"','MacBook Pro 16"'],g:m=>/Pro/.test(m)?['512 GB','1 TB','2 TB','4 TB']:['256 GB','512 GB','1 TB','2 TB'],gl:'Armazenamento (SSD)',x:m=>/Pro/.test(m)?['16 GB','24 GB','36 GB','48 GB ou mais']:['16 GB','24 GB','32 GB'],xl:'Memória RAM'}};
+const O={t:'iPhone',c:'Lacrado',m:'',g:'',x:''};
+const och=(el,list,k)=>{el.innerHTML=list.map(v=>`<button type="button" class="opt" aria-pressed="${O[k]===v}">${v}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;O[k]=b.textContent;oDraw()}};
+const oDraw=()=>{const P=OP[O.t];if(!P)return;if(!P.m.includes(O.m))O.m=P.m[0];const g=P.g(O.m),x=P.x(O.m);if(!g.includes(O.g))O.g=g[0];if(!x.includes(O.x))O.x=x[0];
+och($('oCond'),['Lacrado','Seminovo'],'c');och($('oModel'),P.m,'m');och($('oGb'),g,'g');och($('oX'),x,'x');$('oGl').textContent=P.gl;$('oXl').textContent=P.xl;
+const cor=$('oColor').value.trim(),d=`${O.m} · ${O.g} · ${O.x} · ${O.c.toLowerCase()}${cor?' · '+cor:''}`;$('oSum').textContent=d;
+$('oSend').href=wa(`Olá, Drago Import! Quero encomendar: ${O.m} ${O.g}, ${P.xl.replace(/^./,c=>c.toLowerCase())} ${O.x}, ${O.c.toLowerCase()}${cor?', cor '+cor:''}. Qual o preço de hoje?`)};
+$('oColor').addEventListener('input',oDraw);
+$('pTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;O.t=b.textContent;$('pTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const ip=O.t==='iPhone';document.querySelector('#encomenda .cfg').style.display=ip?'':'none';$('oCfg').hidden=ip;$('mImgW').style.display=ip?'':'none';if(!ip)oDraw()};}
 
 }
 </script>
